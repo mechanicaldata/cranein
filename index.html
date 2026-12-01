@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>EOT Cranes — View only</title>
+<title>EOT Cranes</title>
 <style>
 :root{--bg:#f1efee;--card:#fff;--ink:#1e1b1b;--mute:#6b6666;--line:#e4e1e0;--red:#d0202a;--redsoft:#fbe3e5;--amber:#e8a317;--ambersoft:#fdf1d3;--green:#2e8b57;--greensoft:#dcefe3;--blue:#2f6fb0;--bluesoft:#dce9f6;--field:#faf9f9}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1b1b;--ink:#f2efef;--mute:#a49e9e;--line:#332e2e;--red:#ee4a53;--redsoft:#4a1c20;--amber:#f0b43c;--ambersoft:#44360f;--green:#4cb97c;--greensoft:#17372a;--blue:#6aa7e6;--bluesoft:#1b2f44;--field:#262222}}
@@ -84,7 +84,7 @@ details.card summary{cursor:pointer;font-weight:bold;font-size:14px}
 .pie{width:110px;height:110px;border-radius:50%;flex:none}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 8px}
 .gr{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px}.gr span{width:40px;flex:none;color:var(--mute)}.gr .bar{flex:1;height:14px;background:var(--line);border-radius:7px;overflow:hidden;display:flex}.gr .bar i{display:block;height:100%}.gr b{width:28px;text-align:right}
 .nav a{font-size:10px}
-</style>
+.lockbar{display:block;width:100%;border:0;border-radius:12px;background:var(--ambersoft);color:#9a6a00;padding:11px 14px;margin-bottom:10px;font:inherit;font-size:13px;font-weight:bold;text-align:left;cursor:pointer}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -119,11 +119,11 @@ if(!S.dims)S.dims=JSON.parse(JSON.stringify(D.dims));
 migrate(S);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){mem=S;toast('Browser storage is blocked – changes last only while this page is open')}if(GH.repo&&GH.token){setDirty(true);schedPush()}}
 // ---------- live data through GitHub (data.json in the repo): one editor (token), everyone else reads
-const MODE='viewer'; /* build sets this to 'viewer' for the view-only app */
+const MODE='editor'; /* build sets this to 'viewer' for the view-only app */
 const GHK='eot_gh_v1'+(MODE==='viewer'?'v':'');
 const GH=(()=>{let c={};try{c=JSON.parse(localStorage.getItem(GHK)||'{}')}catch(e){}
  const m=/^([^.]+)\.github\.io$/.exec(location.hostname);
- if(!c.repo&&m){const seg=location.pathname.split('/')[1];c.repo=m[1]+'/'+(seg==='craneout'?'cranein':seg&&seg!=='editor'&&!seg.includes('.')?seg:m[1]+'.github.io')}
+ if(!c.repo&&m){const seg=location.pathname.split('/')[1];c.repo=m[1]+'/'+(seg==='craneedit'?'craneview':seg&&seg!=='editor'&&!seg.includes('.')?seg:m[1]+'.github.io')}
  c.branch=c.branch||'main';c.path='data.json';if(MODE==='viewer')c.token='';return c})();
 const canEdit=()=>MODE==='viewer'?false:(!GH.repo||!!GH.token);
 let SYNC='',ETAG='',pushT=null,pushing=false,pushAgain=false;
@@ -256,7 +256,7 @@ let FILT={}, Q='', SORTDIR={};
 const sortSeg=key=>`<div class="seg">${[['new','Newest first'],['old','Oldest first']].map(([v,l])=>`<button class="${(SORTDIR[key]||'new')===v?'on':''}" onclick="SORTDIR['${key}']='${v}';render()">${l}</button>`).join('')}</div>`;
 function shell(title,body,{back,fab,right}={}){
  let tab=(location.hash.split('/')[1]||'home');if(tab==='info'||tab==='furn')tab='equip';
- $('#app').innerHTML=`<div class="top">${back?`<button class="ib" onclick="go('${back}')" aria-label="Back">‹</button>`:''}<h1>${esc(title)}</h1>${right||''}<button class="ib" onclick="settings()" aria-label="Settings">⚙</button></div><div class="pad">${body}</div>${fab&&canEdit()?`<button class="fab" onclick="edit('${fab}')" aria-label="Add">＋</button>`:''}<nav class="nav">${ROUTES.map(r=>`<a href="#/${r[0]}" class="${tab===r[0]?'on':''}"><span>${r[1]}</span>${r[2]}</a>`).join('')}</nav>`;}
+ $('#app').innerHTML=`<div class="top">${back?`<button class="ib" onclick="go('${back}')" aria-label="Back">‹</button>`:''}<h1>${esc(title)}</h1>${right||''}<button class="ib" onclick="settings()" aria-label="Settings">⚙</button></div><div class="pad">${MODE==='editor'&&!canEdit()?`<button class="lockbar" onclick="settings()">🔒 Editing is locked – this device has no GitHub token. Tap here to add it. Your saved data is not changed.</button>`:''}${body}</div>${fab&&canEdit()?`<button class="fab" onclick="edit('${fab}')" aria-label="Add">＋</button>`:''}<nav class="nav">${ROUTES.map(r=>`<a href="#/${r[0]}" class="${tab===r[0]?'on':''}"><span>${r[1]}</span>${r[2]}</a>`).join('')}</nav>`;}
 function go(h){location.hash=h}
 
 // ---------- screens
