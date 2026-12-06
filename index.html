@@ -291,9 +291,9 @@ function furnDetail(id){const f=FURN.find(x=>x.id===id);if(!f)return furnList();
 const precHtml=()=>`<details class="card"><summary>Precautions during coil change</summary><ol class="prec">${PRECAUTIONS.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></details>`;
 function craneDash(){
  const lr=latestRopes().map(r=>({r,c:calc(r).check})),over=lr.filter(x=>x.c==='OVER LIMIT'),watch=lr.filter(x=>x.c==='WATCH'),re=lr.filter(x=>x.c.startsWith('REPL'));
- const rshort=S.ropeDemand.reduce((a,r)=>a+demandRow(r).short,0),sshort=S.spares.filter(s=>spareShort(s)>0).length;
+ const rshort=0,sshort=S.spares.filter(s=>spareShort(s)>0).length;
  const al=[...over.map(x=>['over',`${x.r.crane} ${x.r.hoist}: ${pc(calc(x.r).red)} reduced – past limit`,'records/inspect']),...watch.map(x=>['watch',`${x.r.crane} ${x.r.hoist}: ${pc(calc(x.r).red,2)} of ${pc(calc(x.r).lim,0)} limit`,'records/inspect']),...re.map(x=>['re',`${x.r.crane} ${x.r.hoist}: replaced – measure new rope`,'records/inspect'])];
- return `<div class="stats"><div class="stat"><i>${over.length+watch.length}</i><span>ropes over limit / watch</span></div><div class="stat"><i>${rshort}</i><span>rope pcs short</span></div><div class="stat"><i>${sshort}</i><span>spare lines short</span></div></div>
+ return `<div class="stats"><div class="stat"><i>${over.length+watch.length}</i><span>ropes over limit / watch</span></div><div class="stat"><i>${S.ropeStock.reduce((a,r)=>a+(+r.qty||0),0)}</i><span>rope pcs in stock</span></div><div class="stat"><i>${sshort}</i><span>spare lines short</span></div></div>
  <div class="sec">Needs attention</div>${al.length?al.map(a=>`<button class="li" onclick="go('#/${a[2]}')"><span class="tag ${a[0]}">${a[0]==='over'?'OVER':a[0]==='watch'?'WATCH':'RE-MEASURE'}</span><div class="m"><b style="font-weight:normal">${esc(a[1])}</b></div><span class="arr">›</span></button>`).join(''):'<div class="card">No rope needs attention.</div>'}
  ${rshort?`<button class="li" onclick="go('#/stocks/rope')"><span class="tag over">SHORT</span><div class="m"><b style="font-weight:normal">${rshort} wire rope pieces short of demand</b></div><span class="arr">›</span></button>`:''}
  ${sshort?`<button class="li" onclick="go('#/stocks/spares')"><span class="tag over">SHORT</span><div class="m"><b style="font-weight:normal">${sshort} coupling / drum lines short</b></div><span class="arr">›</span></button>`:''}`}
@@ -363,8 +363,8 @@ function listPage(key,back,top=''){shell(C[key].title,list(key,'',top),{back,fab
 function restoreSearch(key){const e=$('#q_'+key);if(e&&Q){e.focus();e.setSelectionRange(Q.length,Q.length)}}
 function ropePage(){
  const t=FILT.ropeTab||'ropeStock';
- const seg=`<div class="seg">${[['ropeStock','In stock'],['ropeDemand','Demand'],['ropeUsed','Consumed']].map(x=>`<button class="${t===x[0]?'on':''}" onclick="FILT.ropeTab='${x[0]}';Q='';render()">${x[1]}</button>`).join('')}</div>`;
- const tot=t==='ropeStock'?`<div class="sum"><div><b>${S.ropeStock.reduce((a,r)=>a+(+r.qty||0),0)}</b>pcs in stock</div><div><b>${S.ropeDemand.reduce((a,r)=>a+(+r.need||0),0)}</b>pcs demanded</div><div><b>${S.ropeDemand.reduce((a,r)=>a+demandRow(r).short,0)}</b>pcs short</div></div>`:'';
+ const seg=`<div class="seg">${[['ropeStock','In stock'],['ropeUsed','Consumed']].map(x=>`<button class="${t===x[0]?'on':''}" onclick="FILT.ropeTab='${x[0]}';Q='';render()">${x[1]}</button>`).join('')}</div>`;
+ const tot=t==='ropeStock'?`<div class="sum"><div><b>${S.ropeStock.reduce((a,r)=>a+(+r.qty||0),0)}</b>pcs in stock</div><div><b>${S.ropeUsed.reduce((a,r)=>a+(+r.qty||0),0)}</b>pcs consumed</div></div>`:'';
  shell('Wire Rope Stock',list(t,'',seg+tot),{back:'#/stocks',fab:t});restoreSearch(t)}
 
 let HF='all',PRESET={},CUR_H=[];
@@ -1046,9 +1046,9 @@ function xdlDemand(id){const d=S.dem.find(x=>x.id===id);if(!d)return;
 
 // ---------- rope change -> one rope moves from stock to Consumed (changes dated 06-Nov-2026 or later, not Crane 1)
 const CONS_FROM='2026-11-06';
-function specFor(crane,hoist){const h=(hoist||'').toLowerCase();return D.specs.find(sp=>sp.crane===crane&&(sp.kw?sp.kw.some(k=>k&&h.includes(k)):h.includes(sp.hoist.split(' ')[0].toLowerCase())))}
+function specFor(crane,hoist){const h=(hoist||'').toLowerCase(),L=D.specs.filter(sp=>sp.crane===crane);return L.find(sp=>sp.kw?sp.kw.some(k=>k&&h.includes(k)):h.includes(sp.hoist.split(' ')[0].toLowerCase()))||(L.length===1?L[0]:null)}
 function autoConsume(r){
- if(!r||r.cons||r.crane==='Crane 1'||!r.date||r.date<CONS_FROM)return;
+ if(!r||r.cons||r.crane==='Crane 1')return;if(!r.date||r.date<CONS_FROM){toast('Saved – dated before 06-Nov-2026, so no rope was moved');return}
  const sp=specFor(r.crane,r.hoist);if(!sp){toast('Saved – no rope size known for this hoist, nothing moved to Consumed');return}
  const len=+r.length||sp.length,u={id:uid(),date:r.date,dia:sp.std,length:len,qty:1,usedfor:`${r.crane} · ${r.hoist}`,chg:r.id};
  S.ropeUsed.push(u);r.cons=u.id;
