@@ -2,13 +2,13 @@
    The whole app is a single HTML page with inline script, so caching the
    app shell makes it fully usable with no network. Records live in
    localStorage on the device and are never sent anywhere. */
-const CACHE = 'eot-cranes-v14';
+const CACHE = 'eot-cranes-v19';
 const ROOT = self.registration.scope;
 const SHELL = [
   '', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png',
   'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png',
-  'icons/apple-touch-icon.png', 'icons/favicon-32.png'
+  'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/sheikhoo-steel-logo.jpg'
 ].map((p) => ROOT + p);
 
 self.addEventListener('install', (e) => {

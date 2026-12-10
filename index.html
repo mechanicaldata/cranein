@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1e1b1b">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>EOT Cranes</title>
@@ -16,7 +16,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:15px/1.4 Arial,Helvetica,sans-serif}
-#app{max-width:480px;min-height:100%;margin:0 auto;background:var(--bg);position:relative;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#app{max-width:480px;min-height:100%;margin:0 auto;background:var(--bg);position:relative;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 @media(min-width:520px){body{background:#2b2727}#app{box-shadow:0 0 40px #0008}}
 .top{position:sticky;top:0;z-index:10;background:#1e1b1b;color:#fff;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;border-bottom:3px solid #d0202a}
 .top h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -24,7 +24,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.4 Arial,Helvetica,sans-se
 .ib:active{background:#fff3}
 .pad{padding:14px}
 .hero{background:#1e1b1b;color:#fff;border-radius:14px;padding:16px;margin-bottom:14px}
-.hero b{font-size:20px;display:block}.hero span{color:#ff8a92;font-size:13px}.hero small{display:block;color:#bbb;margin-top:6px}
+.hero .brand{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 14px;aspect-ratio:719/278;object-fit:cover}.hero b{font-size:20px;display:block}.hero span{color:#ff8a92;font-size:13px}.hero small{display:block;color:#bbb;margin-top:6px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .stat{background:var(--card);border-radius:12px;padding:10px;border-left:4px solid var(--red)}
 .stat i{font-style:normal;font-size:24px;font-weight:bold;display:block}.stat span{font-size:11px;color:var(--mute)}
@@ -58,16 +58,16 @@ td.c,th.c{text-align:center}.pend{background:var(--ambersoft);color:#9a6a00;text
 .kv{display:grid;grid-template-columns:120px 1fr;gap:6px 10px;font-size:14px}.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:bold}
 h3{margin:0 0 8px;font-size:14px}
 .sheet-bg{position:fixed;inset:0;background:#0007;z-index:30;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--card);width:100%;max-width:480px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet{background:var(--card);width:100%;max-width:480px;max-height:92vh;max-height:92dvh;overscroll-behavior:contain;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
 .sheet h2{margin:0 0 12px;font-size:17px}
 .fld{margin-bottom:12px}.fld label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px;font-weight:bold}
 .fld input,.fld select,.fld textarea{width:100%;padding:12px;font:inherit;font-size:16px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px}
 .fld textarea{min-height:70px}
 .calc{background:var(--bluesoft);color:var(--blue);padding:9px 12px;border-radius:10px;font-size:13px;margin-bottom:12px;font-weight:bold}
-.btns{display:flex;gap:8px;margin-top:6px}
+.btns{display:flex;gap:8px;margin-top:6px}.sheet>.btns:last-child{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--card);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-bottom:calc(-18px - env(safe-area-inset-bottom));z-index:2}
 .btn{flex:1;padding:13px;border-radius:12px;border:0;font:inherit;font-weight:bold;cursor:pointer;background:var(--line);color:var(--ink)}
 .btn.p{background:var(--red);color:#fff}.btn.d{background:var(--redsoft);color:var(--red);flex:0 0 auto}
-.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1e1b1b;color:#fff;padding:10px 18px;border-radius:20px;z-index:40;font-size:13px;box-shadow:0 4px 12px #0006}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1e1b1b;color:#fff;padding:10px 18px;border-radius:20px;z-index:40;font-size:13px;box-shadow:0 4px 12px #0006}
 .empty{text-align:center;color:var(--mute);padding:34px 10px}.empty b{display:block;font-size:30px}
 .seg{display:flex;background:var(--line);border-radius:12px;padding:3px;margin-bottom:12px}
 .seg button{flex:1;border:0;background:none;padding:9px;border-radius:10px;font:inherit;font-size:13px;font-weight:bold;color:var(--mute);cursor:pointer}.seg button.on{background:var(--card);color:var(--red);box-shadow:0 1px 3px #0003}
@@ -84,7 +84,35 @@ details.card summary{cursor:pointer;font-weight:bold;font-size:14px}
 .pie{width:110px;height:110px;border-radius:50%;flex:none}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 8px}
 .gr{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px}.gr span{width:40px;flex:none;color:var(--mute)}.gr .bar{flex:1;height:14px;background:var(--line);border-radius:7px;overflow:hidden;display:flex}.gr .bar i{display:block;height:100%}.gr b{width:28px;text-align:right}
 .nav a{font-size:10px}
-.lockbar{display:block;width:100%;border:0;border-radius:12px;background:var(--ambersoft);color:#9a6a00;padding:11px 14px;margin-bottom:10px;font:inherit;font-size:13px;font-weight:bold;text-align:left;cursor:pointer}</style>
+.lockbar{display:block;width:100%;border:0;border-radius:12px;background:var(--ambersoft);color:#9a6a00;padding:11px 14px;margin-bottom:10px;font:inherit;font-size:13px;font-weight:bold;text-align:left;cursor:pointer}
+/* ---------- PC / laptop view (wide screens only; phones unchanged) */
+@media (min-width:900px){
+body{background:var(--bg)}
+#app{max-width:none;margin:0;box-shadow:none;padding:0 0 40px 232px}
+.top{padding:14px 28px}.top h1{font-size:20px}
+.pad{max-width:1180px;margin:0 auto;padding:24px 28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}
+.pad>*{grid-column:1/-1}.pad>.li{grid-column:auto}
+[id^="lb_"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.menu{grid-template-columns:repeat(4,1fr)}.mbtn{min-height:130px}
+.stats{gap:14px}.stat{padding:14px 16px}.stat i{font-size:30px}.stat span{font-size:13px}
+.hero{padding:22px 26px}
+.search{max-width:520px}
+.chips{flex-wrap:wrap;overflow:visible}.hero .brand{max-width:440px;margin-left:auto;margin-right:auto}.hero.hh{display:grid;grid-template-columns:400px 1fr;column-gap:28px;align-items:center}.hero.hh .brand{grid-row:1/4;margin:0;max-width:none}.hero.hh b{font-size:26px}.hero.hh span{font-size:15px}.seg{max-width:420px}.li{align-items:center}
+.pad>.btns,.pad>div>.btn.p{max-width:520px}
+.nav{top:0;bottom:0;left:0;transform:none;width:232px;max-width:none;height:100vh;display:flex;flex-direction:column;gap:4px;padding:0 12px 16px;border-top:0;border-right:1px solid var(--line);background:#1e1b1b}
+.nav::before{content:'';display:block;height:90px;background:url(icons/sheikhoo-steel-logo.jpg) center/cover no-repeat;margin:0 -12px 10px;border-bottom:3px solid #d0202a;flex:none}
+.nav a{flex-direction:row;justify-content:flex-start;gap:12px;padding:11px 12px;border-radius:10px;font-size:14px;color:#c9c3c3}
+.nav a span{font-size:20px;width:26px;text-align:center}
+.nav a:hover{background:#ffffff14;color:#fff}.nav a.on{background:var(--red);color:#fff}
+.fab{right:36px;bottom:36px}
+.toast{bottom:36px;left:calc(50% + 116px)}
+.sheet-bg{align-items:center}
+.sheet{max-width:600px;border-radius:18px;max-height:88vh;padding:22px 24px}
+.sheet>.btns:last-child{bottom:-22px;margin-bottom:-22px;padding-bottom:14px}
+.li:hover,.mbtn:hover{box-shadow:0 2px 8px #0002}.btn:hover{filter:brightness(.96)}
+.tw{margin:0}table{font-size:14px}
+}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -105,26 +133,29 @@ const FSTOCK_SEED=[{"id":"fs-01","cat":"Rubber hose pipe","item":"Carbonless rub
 const SHUT_EQ=['Furnace','Crane','Tracks (crane, Vibro feeders and LTC)','Shed','Transformer heat exchanger','DM heat exchanger','Mixture machine','Vibro feeders','LTC','APC hoods'];
 const FCATS=["Rubber hose pipe","Nut bolts","Clamps","Asbestos strip","Mega sheet","Mica pipe","Cables","Ball valves","Tools"];
 const PRECAUTIONS=["Once the furnace is down and the lining life has been reached, allow it to cool. Break and remove the lining/bottom through the refractory team.","After removing the lining from the spout area, open and remove the main studs, blocks, and safety plate.","Detach all yokes and power-cable cooling pipes. Remove all mica sheets beneath the blocks.","The coil becomes free to lift for replacement or maintenance.","Remove old coil grout and damaged mica spacers. Take measurements from the inside of the coil turns at two areas: the connection side and the spout side, for further analysis and maintenance.","After inspection, place the coil on a coil drum to make its diameter correct or adjust it if needed.","Once the coil diameter is confirmed, begin maintenance/overhauling. Replace damaged fiber supports and change or weld SS studs if required.","Replace damaged insulation tape. Clean and buff all copper coil turns, then wrap new insulation tape and apply resin/paint.","After insulation and painting, pack the coil with G.I. sheets and wood for coil grouting. Dry the grout according to the respective drying cycle.","Replace damaged cooling pipes, water-cooled power cables, and shunt insulation pads if required. Carefully place and center the coil","After placing the coil, fix mica sheets between the blocks and the coil insulator.","After adding or adjusting mica sheets, tighten all block studs to 325 Nm using a torque wrench. Connect the coil’s water-cooled power cables, shunts, and cooling pipes."];
-let DEM_REPLACED=false;
-const DEM_SEED={"dreq":[{"id":"dq-01","req":"STEEL-REQ-4448","date":"2026-07-18","appr":"2026-07-25","items":19},{"id":"dq-02","req":"STEEL-REQ-4572","date":"2026-08-06","appr":"2026-08-07","items":22},{"id":"dq-03","req":"STEEL-REQ-4611","date":"2026-08-12","appr":"2026-08-14","items":5},{"id":"dq-04","req":"STEEL-REQ-4716","date":"2026-08-31","appr":"2026-09-02","items":3},{"id":"dq-05","req":"STEEL-REQ-4725","date":"2026-09-01","appr":"2026-09-06","items":6},{"id":"dq-06","req":"STEEL-REQ-4805","date":"2026-09-10","appr":"2026-09-10","items":11},{"id":"dq-07","req":"STEEL-REQ-4831","date":"2026-09-16","appr":"2026-09-25","items":9},{"id":"dq-08","req":"STEEL-REQ-4861","date":"2026-09-24","appr":"2026-09-29","items":5},{"id":"dq-09","req":"STEEL-REQ-4947","date":"2026-10-12","appr":"2026-10-14","items":3},{"id":"dq-10","req":"STEEL-REQ-4999","date":"2026-10-26","appr":"2026-10-31","items":33},{"id":"dq-11","req":"STEEL-REQ-5052","date":"2026-11-04","appr":"2026-11-06","items":4},{"id":"dq-12","req":"STEEL-REQ-5096","date":"2026-11-13","appr":"2026-11-15","items":11},{"id":"dq-13","req":"STEEL-REQ-5143","date":"2026-11-24","appr":"2026-11-28","items":22},{"id":"dq-14","req":"STEEL-REQ-5175","date":"2026-11-28","appr":"2026-12-03","items":1},{"id":"dq-15","req":"STEEL-REQ-5190","date":"2026-12-01","appr":"2026-12-03","items":2},{"id":"dq-16","req":"STEEL-REQ-5200","date":"2026-12-04","appr":"2026-12-05","items":5}],"ditem":[{"id":"dp-001","req":"STEEL-REQ-4999","desc":"HYDRAULIC SEALING WASHER 33X42MM","code":"08001900881","uom":"NOS","qty":24,"remark":"","status":"pending"},{"id":"dp-002","req":"STEEL-REQ-4999","desc":"SPHERICAL ROLLER BEARING 23216","code":"08001600868","uom":"NOS","qty":2,"remark":"","status":"pending"},{"id":"dp-003","req":"STEEL-REQ-4999","desc":"TAPPER ROLLER BEARING 30305","code":"08001600872","uom":"NOS","qty":2,"remark":"","status":"pending"},{"id":"dp-004","req":"STEEL-REQ-5052","desc":"BATTERY CHARGER","code":"1200110085","uom":"NOS","qty":2,"remark":"AS PER SAMPLE","status":"pending","urgent":true},{"id":"dp-005","req":"STEEL-REQ-5096","desc":"BOLT 18X90 MM (MS)","code":"08001900130","uom":"KGS","qty":15,"remark":"DIN 931 M18 × 90 CQ8.8, size M18×2.5 (length 90 mm, pin dia 18 mm & pin length 48 mm, thread length 42 mm & dia 18 mm, head 27 mm); with nuts and spring washers","status":"pending","urgent":true},{"id":"dp-006","req":"STEEL-REQ-5096","desc":"BRASS ROD DIA 38MM","code":"0800670040","uom":"KGS","qty":18,"remark":"Brass rod dia 38 mm and length 6 feets","status":"pending","urgent":true},{"id":"dp-007","req":"STEEL-REQ-5096","desc":"GLOVES (COTTON)","code":"0600170016","uom":"PAR","qty":200,"remark":"Large size","status":"pending"},{"id":"dp-008","req":"STEEL-REQ-5096","desc":"HEX HEAD BOLT 10X60 MM (MS)","code":"08001900319","uom":"KGS","qty":5,"remark":"DIN 931 M10 × 60; CQ8.8, size M10×1.5 (length 60 mm, pin dia 10 mm & pin length 34 mm, thread length 26 mm & dia 10 mm, head 17 mm); with nuts and spring washers","status":"pending","urgent":true},{"id":"dp-009","req":"STEEL-REQ-5096","desc":"M.S.BOLT DIA 16X75 MM","code":"08001900481","uom":"KGS","qty":10,"remark":"DIN 931 M16 × 75; CQ8.8, size M16×2.0 (length 75 mm, pin dia 16 mm & pin length 37 mm, thread length 38 mm & dia 16 mm, head 24 mm); with nuts and spring washers","status":"pending","urgent":true},{"id":"dp-010","req":"STEEL-REQ-5143","desc":"SINGLE ROW TAPPER ROLLER BEARING HR 30307","code":"08001600743","uom":"NOS","qty":4,"remark":"","status":"pending"},{"id":"dp-011","req":"STEEL-REQ-5143","desc":"TAPPER ROLLER BEARING 30306","code":"08001600884","uom":"NOS","qty":4,"remark":"","status":"pending"},{"id":"dp-012","req":"STEEL-REQ-5143","desc":"CUTTING DISC 14\" (balance of Sr 1)","code":"08004700176","uom":"NOS","qty":10,"remark":"Balance of Sr 1; 50 of 60 received","status":"pending","urgent":true},{"id":"dp-013","req":"STEEL-REQ-5175","desc":"GEAR REDUCER BOX","code":"0800420028","uom":"NOS","qty":1,"remark":"Helical Reduction Gearbox For Old LTC, Gear Ratio=1:88, Center=250mm, Gearbox width=195mm, Gearbox height=330mm, Gearbox length=520mm, Bore Type gearbox, Drive shaft Bore=28mm, drive side cotter size=8mm; Driven shaft bore=60mm, Driven side cotter size=18mm, Drive side flange pcd=216mm, spigot dia=180mm, spigot depth=5mm, flange hole size=12mm, no of holes=6","status":"pending"},{"id":"dp-014","req":"STEEL-REQ-5190","desc":"CHEQUERED SHEET 4'X8'X3MM (MS)","code":"08007100195","uom":"KGS","qty":2283,"remark":"4' X 8' X 3 mm; 30 Sheets","status":"pending"},{"id":"dp-015","req":"STEEL-REQ-5190","desc":"SHEET 1500X3000X6MM (MS)","code":"0800710067","uom":"KGS","qty":3500,"remark":"MS Sheet 5' X 10' X 6 mm; 15 Sheets","status":"pending"},{"id":"dp-016","req":"STEEL-REQ-5200","desc":"C.I SAMPLE CUP APS","code":"0800670022","uom":"NOS","qty":24,"remark":"","status":"pending"},{"id":"dp-017","req":"STEEL-REQ-5200","desc":"MARBLE STICK","code":"0600200078","uom":"PKT","qty":10,"remark":"","status":"pending"},{"id":"dp-018","req":"STEEL-REQ-5200","desc":"SHAFT 90MM","code":"0800670093","uom":"KGS","qty":100,"remark":"Material Cr-Mo (4140) required; two lengths, 1 m each length","status":"pending"},{"id":"dp-019","req":"STEEL-REQ-5200","desc":"SPHERICAL PLAIN BEARING SBB-56","code":"08001600885","uom":"NOS","qty":6,"remark":"","status":"pending"},{"id":"dp-020","req":"STEEL-REQ-5200","desc":"STEEL MEASURING TAPE 5MTR","code":"1200110036","uom":"NOS","qty":15,"remark":"","status":"pending"},{"id":"dr-001","req":"STEEL-REQ-4448","desc":"BRASS BUSH 110X75X80MM","code":"08004700850","uom":"NOS","qty":24,"remark":"","status":"received"},{"id":"dr-002","req":"STEEL-REQ-4448","desc":"BRASS BUSH 135X90X90MM","code":"08004700851","uom":"NOS","qty":25,"remark":"","status":"received"},{"id":"dr-003","req":"STEEL-REQ-4448","desc":"BUFFER DISC 4","code":"08004700278","uom":"NOS","qty":96,"remark":"SIZE = 4\"","status":"received"},{"id":"dr-004","req":"STEEL-REQ-4448","desc":"HOSE PIPE (HP) 1/2\" (RUBBER)","code":"08005600183","uom":"RFT","qty":200,"remark":"HIGH PRESSURE","status":"received"},{"id":"dr-005","req":"STEEL-REQ-4448","desc":"HOSE PIPE 1\" (HIGH PRESSURE)","code":"08005600109","uom":"RFT","qty":200,"remark":"","status":"received"},{"id":"dr-006","req":"STEEL-REQ-4448","desc":"HOSE PIPE 3/4\" (HIGH PRESSURE)","code":"0800560023","uom":"RFT","qty":200,"remark":"HIGH PRESSURE","status":"received"},{"id":"dr-007","req":"STEEL-REQ-4448","desc":"JUBILEE CLAMP 1/2\"","code":"08004700133","uom":"NOS","qty":200,"remark":"MATERIAL = S.S","status":"received"},{"id":"dr-008","req":"STEEL-REQ-4448","desc":"JUBILEE CLAMP 2\"","code":"08004700332","uom":"NOS","qty":200,"remark":"MATERIAL = S.S","status":"received"},{"id":"dr-009","req":"STEEL-REQ-4448","desc":"JUBILEE CLAMP 3\"","code":"08004700771","uom":"NOS","qty":200,"remark":"MATERIAL = S.S; Row struck through in scan","status":"received"},{"id":"dr-010","req":"STEEL-REQ-4448","desc":"JUBILEE CLAMP DIA 4\"","code":"0800470099","uom":"NOS","qty":200,"remark":"MATERIAL = S.S","status":"received"},{"id":"dr-011","req":"STEEL-REQ-4448","desc":"LASER TEMPERATURE GUN","code":"12001200374","uom":"NOS","qty":3,"remark":"Extech VIR50 (laser+probe)","status":"received"},{"id":"dr-012","req":"STEEL-REQ-4448","desc":"MARBLE STICK","code":"0600200078","uom":"PKT","qty":2,"remark":"","status":"received"},{"id":"dr-013","req":"STEEL-REQ-4448","desc":"RUBBER HOSE PIPE 2\"","code":"08005600118","uom":"RFT","qty":200,"remark":"HIGH PRESSURE","status":"received"},{"id":"dr-014","req":"STEEL-REQ-4448","desc":"RUBBER HP HOSE PIPE 1-1/2\"","code":"0800560044","uom":"RFT","qty":200,"remark":"HIGH PRESSURE","status":"received"},{"id":"dr-015","req":"STEEL-REQ-4448","desc":"S S JUBILEE CLAMP 3/4\"","code":"08004700932 (?)","uom":"NOS","qty":200,"remark":"","status":"received"},{"id":"dr-016","req":"STEEL-REQ-4448","desc":"S S JUBILEE CLAMP 2-1/2\"","code":"08004700583 (?)","uom":"NOS","qty":200,"remark":"","status":"received"},{"id":"dr-017","req":"STEEL-REQ-4448","desc":"S S JUBILEE CLAMP 1\"","code":"08004700354","uom":"NOS","qty":200,"remark":"","status":"received"},{"id":"dr-018","req":"STEEL-REQ-4448","desc":"S S JUBILEE CLAMP 1-1/2\"","code":"08004700353","uom":"NOS","qty":200,"remark":"","status":"received"},{"id":"dr-019","req":"STEEL-REQ-4572","desc":"BABY GRINDER 4\"","code":"12001200493","uom":"NOS","qty":1,"remark":"","status":"received"},{"id":"dr-020","req":"STEEL-REQ-4572","desc":"BOLT 14X100MM (SS) WITH WASHER","code":"08001900607","uom":"NOS","qty":700,"remark":"HALF THREADED, NON MAGNETIC, SIZE NEEDED=14*90 MM","status":"received"},{"id":"dr-021","req":"STEEL-REQ-4572","desc":"COPPER BRASS MIXED BUSH","code":"0800210053","uom":"NOS","qty":760,"remark":"AS PER SAMPLE (30*30 MM)","status":"received"},{"id":"dr-022","req":"STEEL-REQ-4572","desc":"COPPER WELDING ROD 1/8\"","code":"1300130012","uom":"KGS","qty":200,"remark":"SQUARE SHAPE (3 MM)","status":"received"},{"id":"dr-023","req":"STEEL-REQ-4572","desc":"EPOXY RESIN WITH EPOXY HOLDER A+B","code":"0800540069","uom":"SET","qty":96,"remark":"","status":"received"},{"id":"dr-024","req":"STEEL-REQ-4572","desc":"FIBER SQUARE BAR 85MMX100MMX84\"","code":"08005200348","uom":"NOS","qty":30,"remark":"","status":"received"},{"id":"dr-025","req":"STEEL-REQ-4572","desc":"FIBER SQURE BAR","code":"0800900012","uom":"NOS","qty":30,"remark":"SIZE= 65 MM*90MM*84\"","status":"received"},{"id":"dr-026","req":"STEEL-REQ-4572","desc":"GAS CUTTING TORCH","code":"1300130021","uom":"NOS","qty":6,"remark":"LENGTH=1.5 FEET","status":"received"},{"id":"dr-027","req":"STEEL-REQ-4572","desc":"GLASS TAPE 2\"","code":"0600150038","uom":"NOS","qty":400,"remark":"","status":"received"},{"id":"dr-028","req":"STEEL-REQ-4572","desc":"GLOVES (COTTON)","code":"0600170016","uom":"PAR","qty":60,"remark":"","status":"received"},{"id":"dr-029","req":"STEEL-REQ-4572","desc":"HYDRAULIC JACK","code":"0800480049","uom":"NOS","qty":2,"remark":"CAPACITY=30 TON, BOTTLE TYPE","status":"received"},{"id":"dr-030","req":"STEEL-REQ-4572","desc":"MICA PIPE ID-32MM,DD-38MM","code":"080090007","uom":"NOS","qty":35,"remark":"THICKNESS=03 MM (105 FEET), EACH LENGTH 03 FEET","status":"received"},{"id":"dr-031","req":"STEEL-REQ-4572","desc":"MICA SHEET 600*1000*3MM","code":"080090008","uom":"NOS","qty":48,"remark":"","status":"received"},{"id":"dr-032","req":"STEEL-REQ-4572","desc":"MICA SPACER APM","code":"0800900014","uom":"NOS","qty":1000,"remark":"SIZE=25*25*50 MM","status":"received"},{"id":"dr-033","req":"STEEL-REQ-4572","desc":"MS PIPE 110X90MM","code":"08005600451","uom":"RFT","qty":1,"remark":"","status":"received"},{"id":"dr-034","req":"STEEL-REQ-4572","desc":"PRIMER COAT BASE","code":"0600150034","uom":"LTR","qty":40,"remark":"EACH SET 1+1 LTR","status":"received"},{"id":"dr-035","req":"STEEL-REQ-4572","desc":"SAFETY SHOES","code":"060017002","uom":"PAR","qty":12,"remark":"40 NO=01, 41 NO=01, 42 NO=02, 43 NO=03, 44 NO=02, 46 NO=03","status":"received"},{"id":"dr-036","req":"STEEL-REQ-4572","desc":"SPRAY GUN FOR PAINTING","code":"12001200179","uom":"NOS","qty":6,"remark":"CAPACITY=01 LTR","status":"received"},{"id":"dr-037","req":"STEEL-REQ-4572","desc":"SS BUSH","code":"0800210054","uom":"NOS","qty":350,"remark":"AS PER SAMPLE SIZE=(30*30 MM)","status":"received"},{"id":"dr-038","req":"STEEL-REQ-4572","desc":"THINNER","code":"0300140025","uom":"LTR","qty":15,"remark":"DULAC 0111","status":"received"},{"id":"dr-039","req":"STEEL-REQ-4572","desc":"TORQUE WRENCH","code":"1200110023","uom":"NOS","qty":2,"remark":"HANS 6171 NM","status":"received"},{"id":"dr-040","req":"STEEL-REQ-4611","desc":"ASBESTOS STRIP 2\"","code":"08005400144","uom":"KGS","qty":60,"remark":"THICKNESS= 3 mm","status":"received"},{"id":"dr-041","req":"STEEL-REQ-4611","desc":"ASBESTOS STRIP 4\"","code":"08005400143","uom":"KGS","qty":115,"remark":"THICKNESS= 3 mm","status":"received"},{"id":"dr-042","req":"STEEL-REQ-4611","desc":"BEARING BRACKET UCP-212","code":"08001600802","uom":"NOS","qty":12,"remark":"WITH BEARING","status":"received"},{"id":"dr-043","req":"STEEL-REQ-4611","desc":"PENCIL GRINDER 4\"","code":"12001200135","uom":"NOS","qty":2,"remark":"COLLECT SIZE= 6 mm…DCK, 400 watt","status":"received"},{"id":"dr-044","req":"STEEL-REQ-4611","desc":"RECHARGEABLE TORCH","code":"1200110027","uom":"NOS","qty":6,"remark":"SOGO-JPN-326","status":"received"},{"id":"dr-045","req":"STEEL-REQ-4716","desc":"C.I SAMPLE CUP APS","code":"0800670022","uom":"NOS","qty":12,"remark":"","status":"received"},{"id":"dr-046","req":"STEEL-REQ-4716","desc":"STEEL WIRE","code":"0300120066","uom":"KGS","qty":20,"remark":"MATERIAL=SS, SIZE=4 mm, NON MAGNETIC","status":"received"},{"id":"dr-047","req":"STEEL-REQ-4716","desc":"VERNIER CALIPER 12\"","code":"12001100111","uom":"NOS","qty":1,"remark":"DIGITAL","status":"received"},{"id":"dr-048","req":"STEEL-REQ-4725","desc":"ANGLE 2\" X 2\" X 6 MM (MS)","code":"0800710029","uom":"KGS","qty":2000,"remark":"","status":"received"},{"id":"dr-049","req":"STEEL-REQ-4725","desc":"CABLE FOR ELECTRIC WELDING 500AMP","code":"13001100113","uom":"MTR","qty":120,"remark":"","status":"received"},{"id":"dr-050","req":"STEEL-REQ-4725","desc":"MECHANICAL SEAL","code":"08005200331","uom":"NOS","qty":12,"remark":"AS PER SAMPLE","status":"received"},{"id":"dr-051","req":"STEEL-REQ-4725","desc":"MS SHEET 20'X7'X16MM","code":"0800970039","uom":"KGS","qty":6540,"remark":"NO OF SHEETS = 04…","status":"received"},{"id":"dr-052","req":"STEEL-REQ-4725","desc":"PLATE MS 6000X2000X20MM","code":"0800970030","uom":"KGS","qty":4100,"remark":"NEEDED SIZE 20\"*7\"*20 mm, NO OF SHEETS=0…","status":"received"},{"id":"dr-053","req":"STEEL-REQ-4725","desc":"RUBBER \"O\"RING KIT","code":"08004700578","uom":"NOS","qty":1,"remark":"","status":"received"},{"id":"dr-054","req":"STEEL-REQ-4805","desc":"BOLT 12X50MM (SS)","code":"08001900258","uom":"NOS","qty":1000,"remark":"WITH NUT, NON MAGNETIC","status":"received"},{"id":"dr-055","req":"STEEL-REQ-4805","desc":"BOLT 12X70MM (SS)","code":"08001900237","uom":"NOS","qty":1200,"remark":"WITH NUT, NON MAGNETIC","status":"received"},{"id":"dr-056","req":"STEEL-REQ-4805","desc":"BOLT 14X75MM (SS)","code":"08001900599","uom":"NOS","qty":600,"remark":"WITH NUT, NON MAGNETIC","status":"received"},{"id":"dr-057","req":"STEEL-REQ-4805","desc":"ELECTRODE (SS) WELDING TS 308","code":"13001100114","uom":"KGS","qty":50,"remark":"SIZE = 2.5 mm","status":"received"},{"id":"dr-058","req":"STEEL-REQ-4805","desc":"ELECTRODE MS NO.10 3.25MM (FOR WELDING)","code":"1300110012","uom":"KGS","qty":250,"remark":"(6013 ZODIAN)","status":"received"},{"id":"dr-059","req":"STEEL-REQ-4805","desc":"MS WELDING ELECTRODE 10 NO AWS7018","code":"13001100125","uom":"KGS","qty":100,"remark":"(3.25 mm)","status":"received"},{"id":"dr-060","req":"STEEL-REQ-4805","desc":"MS WELDING ELECTRODE 12 NO 2.5 MM","code":"13001100127","uom":"KGS","qty":50,"remark":"(6013 ZODIAN)","status":"received"},{"id":"dr-061","req":"STEEL-REQ-4805","desc":"RED OXIDE PRIMER","code":"0300140060","uom":"LTR","qty":75,"remark":"","status":"received"},{"id":"dr-062","req":"STEEL-REQ-4805","desc":"WELDING ELECTRODE 6013 4MM","code":"13001100163","uom":"KGS","qty":150,"remark":"","status":"received"},{"id":"dr-063","req":"STEEL-REQ-4805","desc":"WELDING ELECTRODE E309","code":"13001100168","uom":"KGS","qty":50,"remark":"SIZE=3.25","status":"received"},{"id":"dr-064","req":"STEEL-REQ-4805","desc":"WELDING ELECTRODE E6013 2MM","code":"13001100160","uom":"KGS","qty":20,"remark":"(Zodia…","status":"received"},{"id":"dr-065","req":"STEEL-REQ-4831","desc":"BREAKE LEATHER","code":"080053004","uom":"NOS","qty":60,"remark":"AS PER SAMPLE","status":"received"},{"id":"dr-066","req":"STEEL-REQ-4831","desc":"BUFFER DISC 4","code":"08004700278","uom":"NOS","qty":200,"remark":"SIZE = 4\"","status":"received"},{"id":"dr-067","req":"STEEL-REQ-4831","desc":"GREASE GUN","code":"12001200393","uom":"NOS","qty":2,"remark":"CAPACITY=01 KG, LEVER TYPE","status":"received"},{"id":"dr-068","req":"STEEL-REQ-4831","desc":"GREASE GUN","code":"12001200393","uom":"NOS","qty":1,"remark":"Pneumatic Grease Gun (Bucket Type) with pipes, Capacity 15 KG, Pneumatic pipe = 100 FEET, Grease pipe = 20 FEET","status":"received"},{"id":"dr-069","req":"STEEL-REQ-4831","desc":"INSULATION PAD","code":"08004700647","uom":"NOS","qty":24,"remark":"LENGTH=84\", WIDTH=11\", THICKNESS=18 mm","status":"received"},{"id":"dr-070","req":"STEEL-REQ-4831","desc":"LIFTING BELT CAPACITY 5TON X LENGTH 5MTR","code":"12001100132","uom":"NOS","qty":2,"remark":"SIZE UPDATED= 5 TON * 2 MTR","status":"received"},{"id":"dr-071","req":"STEEL-REQ-4831","desc":"STEEL CUTTING DISC 4\"","code":"08004700184","uom":"NOS","qty":200,"remark":"THICKNESS= 3 MM","status":"received"},{"id":"dr-072","req":"STEEL-REQ-4831","desc":"STEEL PAPER DISC 4\" THICKNESS 1MM","code":"0800470015","uom":"NOS","qty":200,"remark":"","status":"received"},{"id":"dr-073","req":"STEEL-REQ-4831","desc":"TYRE TUBE WITH RIM HUB COMPLETE","code":"0100110028","uom":"NOS","qty":4,"remark":"Heavy duty for industrial cart, TYRE SIZE=14', WIDTH=3.5\", … MATERIAL=MS","status":"received"},{"id":"dr-074","req":"STEEL-REQ-4861","desc":"CUTTING DISC 14\"","code":"08004700176","uom":"NOS","qty":60,"remark":"","status":"received"},{"id":"dr-075","req":"STEEL-REQ-4861","desc":"ELECTRODE 7018 NO. 8 (FOR WELDING)","code":"13001100138","uom":"KGS","qty":60,"remark":"(4 mm)","status":"received"},{"id":"dr-076","req":"STEEL-REQ-4861","desc":"MARBLE STICK","code":"0600200078","uom":"PKT","qty":10,"remark":"","status":"received"},{"id":"dr-077","req":"STEEL-REQ-4861","desc":"SAFETY GOGGLE","code":"1300120010","uom":"NOS","qty":30,"remark":"","status":"received"},{"id":"dr-078","req":"STEEL-REQ-4861","desc":"TEFLON TAPE 1/2\"","code":"0800540085","uom":"NOS","qty":48,"remark":"","status":"received"},{"id":"dr-079","req":"STEEL-REQ-4947","desc":"NOZZLE FOR GAS CUTTING 1/16\" (FON)","code":"13001100105","uom":"NOS","qty":12,"remark":"","status":"received"},{"id":"dr-080","req":"STEEL-REQ-4947","desc":"NOZZLE FOR GAS CUTTING 1/8\" (FON)","code":"1300110079","uom":"NOS","qty":12,"remark":"","status":"received"},{"id":"dr-081","req":"STEEL-REQ-4947","desc":"WELDING ELECTRODE 6013 4MM","code":"13001100163","uom":"KGS","qty":150,"remark":"Welding rods (6013) 8 No","status":"received"},{"id":"dr-082","req":"STEEL-REQ-4999","desc":"ALLEN KEY SET 1.5-14MM","code":"12001200485","uom":"NOS","qty":2,"remark":"","status":"received"},{"id":"dr-083","req":"STEEL-REQ-4999","desc":"ALUMINIUM PLATE 2'X1.5'X12MM","code":"0800970044","uom":"KGS","qty":36,"remark":"NUMBER OF PLATES = 04; PLATE LENGTH = 2 FEET; PLATE WIDTH = 1.5 FEET; PLATE THICKNESS = 12 MM","status":"received"},{"id":"dr-084","req":"STEEL-REQ-4999","desc":"CANVAS PIPE 4\"","code":"08005600477","uom":"RFT","qty":100,"remark":"","status":"received"},{"id":"dr-085","req":"STEEL-REQ-4999","desc":"COMBINATION SPANNER SET 6-46MM","code":"120011009","uom":"SET","qty":2,"remark":"","status":"received"},{"id":"dr-086","req":"STEEL-REQ-4999","desc":"COPPER PIPE OD 14MM THIK 3MM","code":"08005600522","uom":"RFT","qty":60,"remark":"","status":"received"},{"id":"dr-087","req":"STEEL-REQ-4999","desc":"D/ROLLER BEARING 22222","code":"08001600125","uom":"NOS","qty":2,"remark":"","status":"received"},{"id":"dr-088","req":"STEEL-REQ-4999","desc":"ELECTRODE NO.10, AWS: 7018 (MS) (FOR WELDING)","code":"1300110098","uom":"KGS","qty":100,"remark":"SIZE= 4 MM","status":"received"},{"id":"dr-089","req":"STEEL-REQ-4999","desc":"HOSE PIPE 1\" (HIGH PRESSURE)","code":"08005600109","uom":"RFT","qty":50,"remark":"CARBONLESS COLOUR GREEN","status":"received"},{"id":"dr-090","req":"STEEL-REQ-4999","desc":"HOSE PIPE 1\" (HIGH PRESSURE)","code":"08005600109","uom":"RFT","qty":50,"remark":"CARBONLESS COLOUR RED","status":"received"},{"id":"dr-091","req":"STEEL-REQ-4999","desc":"HYDRAULIC PIPE WITH FITTING 22.3MM X 4.5 FEET","code":"08005600515","uom":"NOS","qty":4,"remark":"EACH LENGTH - 4.5 FEET","status":"received"},{"id":"dr-092","req":"STEEL-REQ-4999","desc":"INSIDE COMPASS 100MM","code":"12001200818","uom":"NOS","qty":1,"remark":"INSIDE DIA MAX. LIMIT 100 MM","status":"received"},{"id":"dr-093","req":"STEEL-REQ-4999","desc":"LIFTING CHAIN SLING WITH HOOK & MASTER LINK C-15 TON","code":"0800920024","uom":"RFT","qty":2,"remark":"CHAIN LENGTH = 12 FEET; CHAIN LINK SIZE = T - 30 MM, OUTER LENGTH - 15 MM, OUTER WIDTH - 105 MM; MASTER LINK SIZE = T - 60 MM, INNER LENGTH - 16\", INNER WIDTH - 12\"; T = 60 MM","status":"received"},{"id":"dr-094","req":"STEEL-REQ-4999","desc":"MASTER LINK T 60MM INNER 16\" INNER WIDTH 12\"","code":"08004700863","uom":"NOS","qty":4,"remark":"T = 60 MM; INNER LENGTH = 16\"; INNER WIDTH = 12\"","status":"received"},{"id":"dr-095","req":"STEEL-REQ-4999","desc":"MS RAILING PIPE DN 40","code":"08005600346","uom":"RFT","qty":400,"remark":"ID=40 MM; THICKNESS=4 MM","status":"received"},{"id":"dr-096","req":"STEEL-REQ-4999","desc":"OUT DIA COMPASS 600MM","code":"12001200808","uom":"NOS","qty":1,"remark":"OUTER DIA MAX. LIMIT = 600 MM","status":"received"},{"id":"dr-097","req":"STEEL-REQ-4999","desc":"OUT DIA COMPASS 850MM","code":"12001200809","uom":"NOS","qty":1,"remark":"OUTER DIA MAX. LIMIT = 850","status":"received"},{"id":"dr-098","req":"STEEL-REQ-4999","desc":"OUT SIDE COMPASS 250MM","code":"12001200817","uom":"NOS","qty":1,"remark":"OUTER DIA MAX. LIMIT 250 MM","status":"received"},{"id":"dr-099","req":"STEEL-REQ-4999","desc":"SCREW WRENCH 12\"","code":"1200110054","uom":"NOS","qty":2,"remark":"","status":"received"},{"id":"dr-100","req":"STEEL-REQ-4999","desc":"SCREW WRENCH 18\"","code":"12001200125","uom":"NOS","qty":2,"remark":"","status":"received"},{"id":"dr-101","req":"STEEL-REQ-4999","desc":"SCREW WRENCH 24\"","code":"12001100116","uom":"NOS","qty":2,"remark":"","status":"received"},{"id":"dr-102","req":"STEEL-REQ-4999","desc":"SOCKET 42MM","code":"1200110077","uom":"NOS","qty":4,"remark":"","status":"received"},{"id":"dr-103","req":"STEEL-REQ-4999","desc":"SOCKET 46-MM","code":"12001200312","uom":"NOS","qty":4,"remark":"","status":"received"},{"id":"dr-104","req":"STEEL-REQ-4999","desc":"SOCKET 56MM","code":"120011008","uom":"NOS","qty":4,"remark":"","status":"received"},{"id":"dr-105","req":"STEEL-REQ-4999","desc":"SOCKET SET 6MM TO 38MM","code":"12001200486","uom":"SET","qty":2,"remark":"","status":"received"},{"id":"dr-106","req":"STEEL-REQ-4999","desc":"SPHERICAL ROLLER BEARING 21312","code":"08001600869","uom":"NOS","qty":2,"remark":"","status":"received"},{"id":"dr-107","req":"STEEL-REQ-4999","desc":"TAPER ROLLER BEARING 32236","code":"08001600265","uom":"NOS","qty":2,"remark":"","status":"received"},{"id":"dr-108","req":"STEEL-REQ-4999","desc":"TAPPER ROLLER BEARING 32024","code":"08001600871","uom":"NOS","qty":2,"remark":"","status":"received"},{"id":"dr-109","req":"STEEL-REQ-4999","desc":"UNIVERSAL CROSS","code":"08004700274","uom":"NOS","qty":3,"remark":"universal cross min length=800mm, maximum length=1100mm, spline shaft od=75mm, flange od=210mm, flange pcd=178mm, hole dia=14mm, no. of holes=8","status":"received"},{"id":"dr-110","req":"STEEL-REQ-5052","desc":"COTTON ROPE APM","code":"06001500558","uom":"NOS","qty":2,"remark":"Length 100 feet, QTY: 02","status":"received"},{"id":"dr-111","req":"STEEL-REQ-5052","desc":"MS WELDING ELECTRODE 10 NO AWS7018","code":"13001100125","uom":"KGS","qty":150,"remark":"","status":"received"},{"id":"dr-112","req":"STEEL-REQ-5052","desc":"STEEL WIRE ROPE 18MM","code":"0800920012","uom":"RFT","qty":4450,"remark":"CRANE WIRE ROPE: 450 FEET = 5 NOS; 600 FEET = 3 NOS; 500 FEET = 1 NOS","status":"received"},{"id":"dr-113","req":"STEEL-REQ-5096","desc":"GAS CUTTING TORCH","code":"1300130021","uom":"NOS","qty":3,"remark":"1.5 Feet length","status":"received"},{"id":"dr-114","req":"STEEL-REQ-5096","desc":"HOLE SAW 24MM","code":"12001100270","uom":"NOS","qty":5,"remark":"","status":"received"},{"id":"dr-115","req":"STEEL-REQ-5096","desc":"MARKER PERMANENT TIP 70,90 BLACK","code":"06002000107","uom":"NOS","qty":36,"remark":"","status":"received"},{"id":"dr-116","req":"STEEL-REQ-5096","desc":"OXYGEN GAS REGULATOR","code":"1300130017","uom":"NOS","qty":6,"remark":"","status":"received"},{"id":"dr-117","req":"STEEL-REQ-5096","desc":"RUBBER HP HOSE PIPE 1-1/2","code":"0800560044","uom":"RFT","qty":500,"remark":"Carbonless Hose pipe 1 1/2\"","status":"received"},{"id":"dr-118","req":"STEEL-REQ-5143","desc":"CUTTING DISC 14\"","code":"08004700176","uom":"NOS","qty":50,"remark":"50 of 60 received (balance 10 pending, Sr 22)","status":"received"},{"id":"dr-119","req":"STEEL-REQ-5143","desc":"DOUBLE ROW ROLLER BEARING-22213 EC3","code":"08001600178","uom":"NOS","qty":4,"remark":"Bearing 22213 E/C3","status":"received"},{"id":"dr-120","req":"STEEL-REQ-5143","desc":"DRILL MACHINE","code":"1200110073","uom":"NOS","qty":1,"remark":"POWER =600 WATT, RPM =0 TO 2800, SIZE= 1.3 TO 12 mm","status":"received"},{"id":"dr-121","req":"STEEL-REQ-5143","desc":"ELECTRODE 7018 NO. 8 (FOR WELDING)","code":"13001100138","uom":"KGS","qty":100,"remark":"(7018) FORTREX","status":"received"},{"id":"dr-122","req":"STEEL-REQ-5143","desc":"GREASE GUN NIPPLE","code":"08004700437","uom":"NOS","qty":3,"remark":"AS PER SAMPLE","status":"received"},{"id":"dr-123","req":"STEEL-REQ-5143","desc":"HOLE SAW DRILL 25MM (MS)","code":"1200120095","uom":"NOS","qty":5,"remark":"","status":"received"},{"id":"dr-124","req":"STEEL-REQ-5143","desc":"HOLE SAW DRILL 38MM","code":"12001200696","uom":"NOS","qty":5,"remark":"","status":"received"},{"id":"dr-125","req":"STEEL-REQ-5143","desc":"NOZZLE FOR GAS CUTTING 1/16\" (FON)","code":"13001100105","uom":"NOS","qty":12,"remark":"","status":"received"},{"id":"dr-126","req":"STEEL-REQ-5143","desc":"NOZZLE FOR GAS CUTTING 1/8\" (FON)","code":"1300110079","uom":"NOS","qty":6,"remark":"","status":"received"},{"id":"dr-127","req":"STEEL-REQ-5143","desc":"PNEUMATIC PIPE 10MM","code":"08004700217","uom":"NOS","qty":40,"remark":"PVC pneumatic pipe OD=10mm, Bore=7mm, QTY= 40 Feet","status":"received"},{"id":"dr-128","req":"STEEL-REQ-5143","desc":"TAPER ROLLER BEARING 32017","code":"08001600751","uom":"NOS","qty":4,"remark":"","status":"received"},{"id":"dr-129","req":"STEEL-REQ-5143","desc":"THIMBLE","code":"0300150029","uom":"NOS","qty":6,"remark":"Thimble for welding plant, need 06 sets of female and male thimble","status":"received"},{"id":"dr-130","req":"STEEL-REQ-5143","desc":"VCI ANI RUST BAG 150X200MM","code":"06001500789","uom":"KGS","qty":1,"remark":"","status":"received"},{"id":"dr-131","req":"STEEL-REQ-5143","desc":"VCI ANI RUST BAG 350X400MM","code":"06001500791","uom":"KGS","qty":1,"remark":"","status":"received"},{"id":"dr-132","req":"STEEL-REQ-5143","desc":"VCI ANI RUST BAG 500X500MM","code":"06001500790","uom":"KGS","qty":1,"remark":"","status":"received"},{"id":"dr-133","req":"STEEL-REQ-5143","desc":"WELDING ELECTRODE 6013 4MM","code":"13001100163","uom":"KGS","qty":200,"remark":"(6013) ZODIAN","status":"received"}],"drej":[{"id":"drj-01","desc":"FIBER SHEET (APR)","code":"0800900013","uom":"KGS","qty":280,"req":"STEEL-REQ-4572","wanted":"To be given","wqty":"To be given","remark":"SIZE=5'*10'*5 MM, NO OF SHEETS=06; handwritten \"Rejected\" in margin"},{"id":"drj-02","desc":"CYLINDER ROLLER BEARING NUP217-E-XL-TVP2","code":"08001600677","uom":"NOS","qty":2,"req":"STEEL-REQ-4999","wanted":"Cylinder roller bearing NUP217 ECM","wqty":"2","remark":"Rejected as NUP217 E-XL; wanted NUP217 ECM"},{"id":"drj-03","desc":"SPHERICAL ROLLER BEARING 22315 E WITH RELUBRICATION FEATURES","code":"08001600866","uom":"NOS","qty":2,"req":"STEEL-REQ-4999","wanted":"Spherical roller bearing 22315 E/C3","wqty":"2","remark":"Rejected as 22315 EK; wanted 22315 E/C3"},{"id":"drj-04","desc":"COPPER WELDING ROD 1/8\"","code":"1300130012","uom":"KGS","qty":5,"req":"STEEL-REQ-5096","wanted":"To be given","wqty":"To be given","remark":"Copper with 25% silver mixture"},{"id":"drj-05","desc":"O RING 155X172X7MM","code":"08005100159","uom":"NOS","qty":12,"req":"STEEL-REQ-5143","wanted":"To be given","wqty":"To be given","remark":""},{"id":"drj-06","desc":"WIPER 140X153X7MM","code":"08005200582","uom":"NOS","qty":12,"req":"STEEL-REQ-5143","wanted":"To be given","wqty":"To be given","remark":"wiper seal"},{"id":"drj-07","desc":"WIPER 140X170X15MM","code":"08005200581","uom":"NOS","qty":12,"req":"STEEL-REQ-5143","wanted":"To be given","wqty":"To be given","remark":"wiper seal"}],"dneed":[{"id":"dn-01","name":"Shaft","desc":"4140 at 28–32 HRC (dimensions to be given later)","uom":"NOS","qty":1,"usage":"New LTC shafts"},{"id":"dn-02","name":"Shaft","desc":"4140 at 28–32 HRC (dimensions to be given later)","uom":"NOS","qty":1,"usage":"New LTC wheel shaft"},{"id":"dn-03","name":"Shaft","desc":"4140 at 28–32 HRC (dimensions to be given later)","uom":"NOS","qty":1,"usage":"Crane shaft"}]};
+let MIG_SAVE=false;
 const KEY='eot_crane_app_v1';let mem=null;
 function seed(){const s=JSON.parse(JSON.stringify(D.seed));for(const k in s)s[k].forEach(r=>r.id=uid());s.dims=JSON.parse(JSON.stringify(D.dims));return migrate(s)}
 // older data files (before furnaces were added) get the furnace sections filled in
-function migrate(o){if(o.demVer!==2){
- const old=(o.dreq||[]).length||(o.ditem||[]).length,sr=new Set(DEM_SEED.dreq.map(r=>r.req.toLowerCase())),ex=r=>!sr.has(String(r.req||'').toLowerCase());
- const dem=(o.dem||[]).filter(d=>d.status!=='approved'||ex(d)),ids=new Set(dem.map(d=>d.id));
- o.dreq=[...DEM_SEED.dreq.map(r=>({...r})),...(o.dreq||[]).filter(ex)];
- o.ditem=[...DEM_SEED.ditem.map(r=>({...r})),...(o.ditem||[]).filter(r=>ex(r)&&(!r.demand||ids.has(r.demand)))];
- o.drej=[...DEM_SEED.drej.map(r=>({...r})),...(o.drej||[]).filter(ex)];
- o.dneed=DEM_SEED.dneed.map(r=>({...r}));
- o.dem=dem;o.dline=(o.dline||[]).filter(l=>ids.has(l.demand));o.demVer=2;if(old)DEM_REPLACED=true}try{const t=JSON.stringify(o);if(/Crane N[12]/.test(t)){const n=JSON.parse(t.replace(/Crane N1/g,'Crane 0').replace(/Crane N2/g,'Crane 8'));for(const k of Object.keys(o))delete o[k];Object.assign(o,n)}}catch(e){}if(!Array.isArray(o.dreq))o.dreq=DEM_SEED.dreq.map(r=>({...r}));if(!Array.isArray(o.ditem))o.ditem=DEM_SEED.ditem.map(r=>({...r}));if(!Array.isArray(o.drej))o.drej=DEM_SEED.drej.map(r=>({...r}));if(!Array.isArray(o.dneed))o.dneed=DEM_SEED.dneed.map(r=>({...r}));if(!Array.isArray(o.dem))o.dem=[];if(!Array.isArray(o.dline))o.dline=[];if(!Array.isArray(o.coil))o.coil=COIL_SEED.map(r=>({...r}));if(!Array.isArray(o.fstock))o.fstock=FSTOCK_SEED.map(r=>({...r}));if(!Array.isArray(o.fsvc))o.fsvc=[];if(!Array.isArray(o.shut))o.shut=[];
+function migrate(o){
+ // crane names: N1 = Crane 0, N2 = Crane 8, everywhere in the records
+ try{const CF=new Set(['crane','cranes','loc','hoist','usedfor']),to=d=>d==='1'?'0':'8';
+  const fix=(s,k)=>CF.has(k)?s.replace(/\bCrane\s*N[- ]?([12])\b/gi,(m,d)=>'Crane '+to(d)).replace(/\bN[- ]?([12])\b/g,(m,d)=>to(d)):s.replace(/(crane\s*(?:no\.?\s*)?#?\s*)N[- ]?([12])\b/gi,(m,p,d)=>p+to(d));
+  let ch=false;
+  for(const k of Object.keys(o)){if(!Array.isArray(o[k]))continue;o[k].forEach(r=>{if(r&&typeof r==='object'&&!Array.isArray(r))for(const f of Object.keys(r)){if(f==='id'||typeof r[f]!=='string')continue;const n=fix(r[f],f);if(n!==r[f]){r[f]=n;ch=true}}})}
+  if(o.dims&&typeof o.dims==='object')for(const n of Object.keys(o.dims))(o.dims[n]||[]).forEach(row=>Array.isArray(row)&&row.forEach((c,i)=>{if(typeof c==='string'){const x=fix(c,i===0?'crane':'');if(x!==c){row[i]=x;ch=true}}}));
+  if(ch)MIG_SAVE=true}catch(e){}
+ if(!Array.isArray(o.coil))o.coil=COIL_SEED.map(r=>({...r}));if(!Array.isArray(o.fstock))o.fstock=FSTOCK_SEED.map(r=>({...r}));if(!Array.isArray(o.fsvc))o.fsvc=[];if(!Array.isArray(o.shut))o.shut=[];
 // couplings / brake drums gained two hub-diameter columns: pad old rows; rows that are all N/A stay N/A
 for(const n of ['Couplings','Brake Drums'])((o.dims&&o.dims[n])||[]).forEach(r=>{if(r.length<8){while(r.length<8)r.push(null);if(r.slice(2,6).every(v=>v==='N/A'))r[6]=r[7]='N/A'}});
-(o.maint||[]).forEach(r=>{if(r.month!==undefined){if(!r.date)r.date=r.month;delete r.month}});return o}
+(o.maint||[]).forEach(r=>{if(r.month!==undefined){if(!r.date)r.date=r.month;delete r.month}});
+// one time (Dec 2026): every stock quantity starts again from 0 – gear couplings & drums keep their numbers
+if(!o.stockZero){(o.ropeStock||[]).forEach(r=>{r.qty=0});(o.misc||[]).forEach(r=>{r.store=0;r.shop=0});(o.fstock||[]).forEach(r=>{r.store=0});o.stockZero=1;MIG_SAVE=true}
+return o}
 let S=(()=>{try{const t=localStorage.getItem(KEY);if(t)return JSON.parse(t)}catch(e){}return seed()})();
 for(const k in D.seed)if(!S[k])S[k]=[];
 if(!S.dims)S.dims=JSON.parse(JSON.stringify(D.dims));
-migrate(S);if(DEM_REPLACED)setTimeout(()=>{try{save()}catch(e){}},800);
+migrate(S);if(MIG_SAVE){MIG_SAVE=false;setTimeout(()=>{try{save()}catch(e){}},800)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){mem=S;toast('Browser storage is blocked – changes last only while this page is open')}if(GH.repo&&GH.token){setDirty(true);schedPush()}}
 // ---------- live data through GitHub (data.json in the repo): one editor (token), everyone else reads
 const MODE='editor'; /* build sets this to 'viewer' for the view-only app */
@@ -163,9 +194,9 @@ async function pull(){
   if(!r.ok&&!GH.token)r=await fetch(GH.path+'?t='+Date.now(),{cache:'no-store'}); /* fallback: copy served by GitHub Pages */
   if(!r.ok){SYNC='Offline – showing last saved data';return}
   const o=JSON.parse(await r.text());if(!o.change||!o.inspect)return;
-  for(const k in D.seed)if(!o[k])o[k]=[];if(!o.dims)o.dims=JSON.parse(JSON.stringify(D.dims));migrate(o);
-  if(JSON.stringify(o)===JSON.stringify(S)){SYNC='Up to date '+new Date().toLocaleTimeString();return}
-  S=o;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}SYNC='Updated '+new Date().toLocaleTimeString();
+  for(const k in D.seed)if(!o[k])o[k]=[];if(!o.dims)o.dims=JSON.parse(JSON.stringify(D.dims));MIG_SAVE=false;migrate(o);const mg=MIG_SAVE;MIG_SAVE=false;
+  if(JSON.stringify(o)===JSON.stringify(S)){if(mg&&GH.token){setDirty(true);schedPush()}SYNC='Up to date '+new Date().toLocaleTimeString();return}
+  S=o;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(mg&&GH.token){setDirty(true);schedPush()}SYNC='Updated '+new Date().toLocaleTimeString();
   if(!document.querySelector('.sheet-bg'))render()}catch(e){}}
 const viewOnly=()=>{if(canEdit())return false;toast('View only – editing is for the editor');return true};
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
@@ -259,7 +290,7 @@ const C={
 };
 
 // ---------- app shell
-const ROUTES=[['home','🏠','Home'],['equip','🏭','Equipment'],['meas','📏','Measure'],['records','📋','Records'],['stocks','📦','Stocks'],['demands','📝','Demands']];
+const ROUTES=[['home','🏠','Home'],['equip','🏭','Equipment'],['meas','📏','Measure'],['records','📋','Records'],['stocks','📦','Stocks'],['about','ℹ️','About']];
 let FILT={}, Q='', SORTDIR={};
 const sortSeg=key=>`<div class="seg">${[['new','Newest first'],['old','Oldest first']].map(([v,l])=>`<button class="${(SORTDIR[key]||'new')===v?'on':''}" onclick="SORTDIR['${key}']='${v}';render()">${l}</button>`).join('')}</div>`;
 function shell(title,body,{back,fab,right}={}){
@@ -277,7 +308,7 @@ function furnCard(f){const c=furnCoils(f.id),last=c[c.length-1],d=last?daysAgo(l
  return `<button class="li" onclick="go('#/furn/${f.id}')"><div class="m"><b>Furnace ${f.id} <span class="tag ${furnTag(f.status)}">${f.status}</span></b><small>${f.make} · ${f.cap}</small><div class="n">${last?`Last coil change ${fmt(last.date)}${d!=null&&d>=0?' · '+d+' days ago':''}`:(f.status==='Not installed'?'Not installed yet':'No coil change recorded')}</div></div><span class="arr">›</span></button>`}
 function home(){
  const yr=S.coil.filter(r=>{const d=daysAgo(r.date);return d!=null&&d>=0&&d<=365}).length,short=S.fstock.filter(r=>fstShort(r)>0).length;
- shell('Mechanical Maintenance Data',`<div class="hero"><b>Sheikhoo Steel</b><span>Melt Shop · Mechanical Maintenance</span><small>${FURN.length} furnaces · ${GH.repo?(GH.token?'editor – changes are published online':'view only – live data'):'your edits are saved on this device'}</small></div>
+ shell('Mechanical Maintenance Data',`<div class="hero hh"><img class="brand" src="icons/sheikhoo-steel-logo.jpg" alt="Sheikhoo Steel"><b>Melt Shop</b><span>Mechanical Maintenance</span><small>${FURN.length} furnaces · ${GH.repo?(GH.token?'editor – changes are published online':'view only – live data'):'your edits are saved on this device'}</small></div>
  <div class="stats"><div class="stat"><i>${S.coil.length}</i><span>coil changes recorded</span></div><div class="stat"><i>${yr}</i><span>in the last 12 months</span></div><div class="stat"><i>${short}</i><span>furnace stock lines short</span></div></div>
  <div class="menu"><button class="mbtn red" onclick="go('#/equip')"><span class="ic">🏭</span><b>Equipment</b><span>Furnaces · cranes</span></button>
  <button class="mbtn" onclick="go('#/meas')"><span class="ic">📏</span><b>Crane measurements</b><span>Couplings, drums, wheels</span></button>
@@ -395,7 +426,7 @@ function inspectCrane(c){
 const hoistsFor=c=>D.specs.filter(s=>s.crane===c).map(s=>s.hoist);
 function autoFor(crane,hoist,date){
  const sp=D.specs.find(s=>s.crane===crane&&s.hoist===hoist);if(!sp)return{};
- const ch=sp.kw?S.change.filter(r=>r.crane===crane&&r.date&&sp.kw.some(k=>(r.hoist||'').toLowerCase().includes(k))).sort((a,b)=>b.date.localeCompare(a.date)):[];
+ const ch=changesFor(crane,hoist);
  const last=ch[0];let installed,length=sp.length;
  if(last){installed=fmt(last.date);length=+last.length||sp.length}
  else{const prev=S.inspect.filter(r=>r.crane===crane&&r.hoist===hoist&&r.installed).sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];installed=prev?prev.installed:'Not changed yet'}
@@ -426,7 +457,10 @@ function edit(key,id){
  if(!isNew)$('#del').onclick=()=>{if(confirm('Delete this record?')){if(key==='change')undoConsume(S.change.find(r=>r.id===id));S[key]=S[key].filter(r=>r.id!==id);save();bg.remove();toast('Deleted');render()}}}
 
 // ---------- export / settings
-function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function dl(name,text,type){const blob=new Blob([text],{type});
+ const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ if(ios&&standalone&&window.File&&navigator.canShare){try{const f=new File([blob],name,{type});if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>{});return}}catch(e){}}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},60000)}
 function csv(key){const c=C[key];const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;dl(`${key}_${today()}.csv`,'﻿'+[c.fields.map(f=>q(f.l)).join(','),...S[key].map(r=>c.fields.map(f=>q(r[f.k])).join(','))].join('\r\n'),'text/csv')}
 function settings(){const bg=document.createElement('div');bg.className='sheet-bg';
  bg.innerHTML=`<div class="sheet"><h2>⚙ Live sync (GitHub)</h2><p class="note" style="margin:0 0 8px">${MODE==='viewer'?'<b>View only</b>: showing the latest data the editor published.':GH.token?'You are the <b>editor</b>: every change is uploaded to GitHub.':GH.repo?'Add your editor token below to be able to edit.':'Not connected: data stays on this device.'}${SYNC?'<br>'+esc(SYNC):''}</p>
@@ -434,7 +468,7 @@ function settings(){const bg=document.createElement('div');bg.className='sheet-b
  ${MODE==='viewer'?'':`<div class="fld"><label>Editor token (leave empty to only view)</label><input id="gt" type="password" value="${esc(GH.token||'')}" placeholder="github_pat_…"></div>`}
  <div class="btns" style="margin-bottom:14px"><button class="btn p" id="gs">Save sync settings</button></div><hr style="border:0;border-top:1px solid var(--line);margin:0 0 12px">
  <h2>⚙ Data & backup</h2><p class="note" style="margin:0 0 12px">Records you add or edit are saved in this browser on this device. Use backup to move them to another phone or computer.</p>
- <div class="btns" style="flex-direction:column"><button class="btn" id="exp">⬇ Backup all records (JSON)</button>${MODE==='viewer'?'':'<button class="btn" id="imp">⬆ Restore from backup file</button><button class="btn d" id="rst" style="flex:1">Reset to original sample data</button>'}<button class="btn" id="cl">Close</button></div><input type="file" id="file" accept="application/json" hidden></div>`;
+ <div class="btns" style="flex-direction:column"><button class="btn" id="exp">⬇ Backup all records (JSON)</button>${MODE==='viewer'?'':'<button class="btn" id="imp">⬆ Restore from backup file</button><button class="btn d" id="rst" style="flex:1">Reset to original sample data</button>'}<button class="btn" id="cl">Close</button></div><input type="file" id="file" accept=".json,application/json,text/plain" hidden></div>`;
  document.body.appendChild(bg);bg.onclick=e=>{if(e.target===bg)bg.remove()};
  $('#cl').onclick=()=>bg.remove();$('#gs').onclick=()=>{GH.repo=$('#gr').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,'');GH.token=MODE==='viewer'?'':$('#gt').value.trim();try{localStorage.setItem(GHK,JSON.stringify({repo:GH.repo,token:GH.token,branch:GH.branch}))}catch(e){}bg.remove();toast(GH.token?'Editor mode on':'Saved');pull();render()};$('#exp').onclick=()=>dl(`EOT_Crane_App_backup_${today()}.json`,JSON.stringify(S,null,1),'application/json');
  if($('#imp'))$('#imp').onclick=()=>{if(!viewOnly())$('#file').click()};
@@ -628,49 +662,56 @@ function xRope(){
  return bk}
 
 // =====================================================================
-// 2. Wire rope inspection record  (page 1 = report like the template, page 2 = every reading)
+// 2. Wire rope inspection report – daily format (Format_wire_rope_inspection_daily.xlsx)
+//    Page 1 = only the cranes / hoists read on the chosen date, page 2 = every reading
 // =====================================================================
 const INS_GROUPS=[['Billet crane\n(crane no#1)',[0]],['Scrap yard\n(Crane no 2)',[1,2]],['Scrap yard\n(Crane no 3)',[3,4]],['Scrap yard\n(Crane no 4)',[5]],['Scrap yard\n(Crane no 5)',[6]],['Ladel Crane\n(Crane no #6)',[7,8]],['Ladel Crane\n(Crane no #7)',[9,10]],['Ladel Crane\n(Crane no #8)',[11,12,13]],['Scrab yard  crane\n(Crane no #0)',[14,15]]];
 const INS_CAP=['10 TON','15 TON','10 TON','Busbar side carriage 20 TON hoist','Cabin side carriage 20 TON hoist','15 TON','15 TON','50 TON','20 TON','50 TON','20 TON','70 TON','70 TON','30 TON','Cabin side 15 TON hoist','Busbar side 15 TON hoist'];
 const INS_ACTUAL={0:17,2:17}; // template "Actual Installed" differs from the standard size only for these two 16 mm ropes
-function xInspect(){
- const bk=xbook(),sh=bk.sheet('Inspection Report',{land:1,footer:'Sheikhoo Steel  •  Wire Rope Inspection Report'});
+// rope change entries that belong to a hoist (spelling in the change record varies: Aux / Auxiliary / Axialry …)
+function changeKw(sp){const kw=sp.kw||(/aux/i.test(sp.hoist)?['aux']:['main']);return kw.flatMap(k=>k==='aux'?['aux','axial','axail','axil']:[k])}
+function changesFor(crane,hoist){const sp=D.specs.find(s=>s.crane===crane&&s.hoist===hoist);if(!sp)return[];const kw=changeKw(sp);
+ return S.change.filter(r=>r.crane===crane&&r.date&&kw.some(k=>(r.hoist||'').toLowerCase().includes(k))).sort((a,b)=>b.date.localeCompare(a.date))}
+// last installation date on a given day: newest rope change on or before that day, else what the reading says
+function installedOn(x,date){const ch=changesFor(x.crane,x.hoist).find(r=>!date||r.date<=date);return ch?fmt(ch.date):(x.installed||'Not changed yet')}
+const inspDates=()=>[...new Set(S.inspect.map(r=>r.date).filter(Boolean))].sort().reverse();
+function xInspect(day){
+ day=day||inspDates()[0]||today();
+ const bk=XL.book(),sh=bk.sheet('Inspection Report',{land:1,titles:'$4:$4',footer:'Sheikhoo Steel  •  Wire Rope Inspection Report'});
  const NB='454A4F',bd={l:'thin',r:'thin',t:'thin',b:'thin'};
  const cs=(o={})=>({sz:14,c:'111111',bd,bc:NB,h:'center',v:'center',w:1,...o});
- [11,28,22,18,13,16,15,18,26,22,40.7,36].forEach((w,i)=>sh.w(i+1,w));
+ [11,28,22,18,13,16,15,18,26,22,36].forEach((w,i)=>sh.w(i+1,w));
  const ttl={b:1,c:'000000',h:'center',v:'center',bd,bc:'C51F1F'};
- sh.set(1,1,'Sheikhoo Steel Meltshop',{...ttl,sz:20});sh.merge(1,1,1,12,{...ttl,sz:20});sh.h(1,36);
- sh.set(2,1,'Crane Wire Rope Inspection Report',{...ttl,sz:16,bc:'000000'});sh.merge(2,1,2,12,{...ttl,sz:16,bc:'000000'});sh.h(2,27.75);
- const lr=latestRopes(),key=(c,h)=>lr.find(r=>r.crane===c&&r.hoist===h);
- const dates=lr.map(r=>r.date).filter(Boolean).sort(),rep=dates.length?dates[dates.length-1]:today();
+ sh.set(1,1,'Sheikhoo Steel Meltshop',{...ttl,sz:20});sh.merge(1,1,1,11,{...ttl,sz:20});sh.h(1,36);
+ sh.set(2,1,'Crane Wire Rope Inspection Report',{...ttl,sz:16,bc:'000000'});sh.merge(2,1,2,11,{...ttl,sz:16,bc:'000000'});sh.h(2,27.75);
  sh.set(3,1,null,cs());sh.merge(3,1,3,8,cs());
  sh.set(3,9,'Dated:',cs({b:1,sz:16,h:'right',ind:1}));
- sh.set(3,10,xDate(rep),cs({b:1,sz:20,nf:DATE_NF}));sh.merge(3,10,3,12,cs({b:1,sz:20,nf:DATE_NF}));sh.h(3,33.75);
- ['Sr. No','Section','Capacity (Tons)',"Std. Define in SOP'S",'Length','Actual Installed','Current Size','%Age Reduction',"Std. Discraded ROPE Dia(mm) in SOP'S",'Last Installation Date','Status','Remarks']
+ sh.set(3,10,xDate(day),cs({b:1,sz:20,nf:DATE_NF}));sh.merge(3,10,3,11,cs({b:1,sz:20,nf:DATE_NF}));sh.h(3,33.75);
+ ['Sr. No','Section','Capacity (Tons)',"Std. Define in SOP'S",'Length','Actual Installed','Current Size','%Age Reduction',"Std. Discraded ROPE Dia(mm) in SOP'S",'Last Installation Date','Remarks']
   .forEach((l,i)=>sh.set(4,i+1,l,cs({b:1,sz:12,bg:X_GREY})));sh.h(4,61.5);
- let r=5,sr=1;const first=r;
- INS_GROUPS.forEach(([label,ix],g)=>{const bg=g%2?undefined:X_GREY,r0=r;
-  ix.forEach((si,k)=>{const sp=D.specs[si],rd=key(sp.crane,sp.hoist),lim=limitFor(sp.crane);
-   const cur=rd&&rd.current!==''&&rd.current!=null?+rd.current:null,len=rd&&rd.length?rd.length:sp.length;
-   const red=cur?100-cur/sp.std*100:'',st=cur?xStatus(red,sp.std,lim):'';
-   const rem=[rd&&rd.date&&rd.date!==rep?`Reading of ${fmt(rd.date)}`:'',rd&&rd.remark||''].filter(Boolean).join(' – ');
+ // readings of the chosen day, one per crane + hoist (the last one entered wins)
+ const read={};S.inspect.filter(x=>x.date===day).forEach(x=>{read[x.crane+'|'+x.hoist]=x});
+ const groups=INS_GROUPS.map(([label,ix])=>{const crane=D.specs[ix[0]].crane;
+  const rows=ix.map(si=>({si,x:read[crane+'|'+D.specs[si].hoist]})).filter(o=>o.x);
+  Object.values(read).filter(x=>x.crane===crane&&!ix.some(si=>D.specs[si].hoist===x.hoist)).forEach(x=>rows.push({si:null,x}));
+  return{label,rows}}).filter(g=>g.rows.length);
+ let r=5,sr=1;
+ groups.forEach(({label,rows},g)=>{const bg=g%2?undefined:X_GREY,r0=r;
+  rows.forEach(({si,x},k)=>{const sp=si!=null?D.specs[si]:{std:+x.std,length:x.length},std=+x.std||sp.std,lim=limitFor(x.crane);
+   const cur=x.current!==''&&x.current!=null?+x.current:null,len=num(x.length)||sp.length;
    if(k===0){sh.set(r,1,sr++,cs({bg}));sh.set(r,2,label,cs({b:1,bg}))}
-   sh.set(r,3,INS_CAP[si],cs({bg}));sh.set(r,4,sp.std+' mm',cs({bg}));sh.set(r,5,len+' ft',cs({bg}));
-   sh.set(r,6,INS_ACTUAL[si]??sp.std,cs({b:1,c:'7E0F0F',bg}));
+   sh.set(r,3,si!=null?INS_CAP[si]:x.hoist,cs({bg}));sh.set(r,4,std+' mm',cs({bg}));sh.set(r,5,len?len+' ft':'',cs({bg}));
+   sh.set(r,6,si!=null&&INS_ACTUAL[si]!=null?INS_ACTUAL[si]:std,cs({b:1,c:'7E0F0F',bg}));
    sh.set(r,7,cur,cs({bg,nf:'0.00'}));
-   sh.set(r,8,{f:`IF(G${r}="","",100-(G${r}/${sp.std}*100))`,v:red},cs({bg,nf:'0.00"%"'}));
-   sh.set(r,9,{f:`${sp.std}*${+(1-lim).toFixed(2)}`,v:+(sp.std*(1-lim)).toFixed(4)},cs({bg,nf:'0.00'}));
-   sh.set(r,10,rd?rd.installed||'':'',cs({bg,sz:12}));
-   sh.set(r,11,{f:xStatusF('G'+r,r,sp.std),v:st},cs({bg,b:1,sz:12}));
-   sh.set(r,12,rem,cs({bg,sz:12,h:'left',ind:1}));
+   sh.set(r,8,{f:`IF(G${r}="","",100-(G${r}/${std}*100))`,v:cur?100-cur/std*100:''},cs({bg,nf:'0.00"%"'}));
+   sh.set(r,9,{f:`${std}*${+(1-lim).toFixed(2)}`,v:+(std*(1-lim)).toFixed(4)},cs({bg,nf:'0.00'}));
+   sh.set(r,10,installedOn(x,day),cs({bg,sz:12}));
+   sh.set(r,11,x.remark||'',cs({bg,sz:12,h:'left',ind:1}));
    sh.h(r,48);r++});
-  if(ix.length>1){sh.merge(r0,1,r-1,1,cs({bg}));sh.merge(r0,2,r-1,2,cs({b:1,bg}))}
-  });
- sh.cf(`K${first}:K${r-1}`,STATUS_CF(`$K${first}`));
+  if(rows.length>1){sh.merge(r0,1,r-1,1,cs({bg}));sh.merge(r0,2,r-1,2,cs({b:1,bg}))}});
  // signatures
  const sg=cs({b:1,sz:12,v:'top',bd});const t='\n\n\n\nName & Sign: ____________________';
- sh.set(r,1,'Shift Incharge Mechanical'+t,sg);sh.merge(r,1,r,4,sg);sh.set(r,5,'Mechanical Incharge'+t,sg);sh.merge(r,5,r,8,sg);sh.set(r,9,'Manager'+t,sg);sh.merge(r,9,r,12,sg);sh.h(r,90);
- sh.o.titles='$4:$4';
+ sh.set(r,1,'Shift Incharge Mechanical'+t,sg);sh.merge(r,1,r,4,sg);sh.set(r,5,'Mechanical Incharge'+t,sg);sh.merge(r,5,r,8,sg);sh.set(r,9,'Manager'+t,sg);sh.merge(r,9,r,11,sg);sh.h(r,90);
  // ---- sheet 2: every reading on record
  const h2=bk.sheet('All Readings',{land:1,titles:'$4:$4',footer:'Sheikhoo Steel  •  Wire Rope Inspection – all readings'});
  [14,14,22,12,12,13,14,12,30,16,44].forEach((w,i)=>h2.w(i+1,w));
@@ -686,9 +727,26 @@ function xInspect(){
   h2.set(q,7,{f:`IF(OR(D${q}="",F${q}=""),"",100-F${q}/D${q}*100)`,v:red},td({bg,nf:'0.00"%"'}));
   h2.set(q,8,lim*100,td({bg,nf:'0"%"'}));
   h2.set(q,9,{f:`IF(G${q}="","",IF(G${q}>=H${q},"OVER LIMIT",IF(G${q}>=0.8*H${q},"WATCH","OK")))`,v:ok?(red>=lim*100?'OVER LIMIT':red>=.8*lim*100?'WATCH':'OK'):''},td({bg,b:1}));
-  h2.set(q,10,x.installed||'',td({bg}));h2.set(q,11,x.remark||'',td({bg,h:'left'}));q++});
+  h2.set(q,10,installedOn(x,x.date),td({bg}));h2.set(q,11,x.remark||'',td({bg,h:'left'}));q++});
  if(all.length)h2.cf(`I5:I${q-1}`,[{f:'$I5="OVER LIMIT"',d:{b:1,c:'7E0F0F',bg:'FDE3E3'}},{f:'$I5="WATCH"',d:{b:1,c:'7F5200',bg:'FFF2CC'}},{f:'$I5="OK"',d:{b:1,c:'1F7A4D',bg:'DFF2E8'}}]);
  return bk}
+// ask which day, then download the report of that day
+function pickInspectDate(){
+ const ds=inspDates();if(!ds.length){toast('No inspection readings yet');return}
+ const crOf=d=>{const c=[...new Set(S.inspect.filter(r=>r.date===d).map(r=>r.crane))];return c.sort((a,b)=>CR.indexOf(a)-CR.indexOf(b))};
+ const bg=document.createElement('div');bg.className='sheet-bg';
+ bg.innerHTML=`<div class="sheet"><h2>Wire rope inspection – which date?</h2>
+ <div class="note" style="margin:0 0 10px">The Excel file will show only the cranes read on that date.</div>
+ <div class="fld"><label>Date</label><input id="ip_d" type="date" value="${ds[0]}"></div>
+ <div class="calc" id="ip_info"></div>
+ <div class="btns" style="margin-bottom:14px"><button class="btn" id="ip_c">Cancel</button><button class="btn p" id="ip_ok">⬇ Download</button></div>
+ <div class="sec" style="margin-top:0">Dates with readings</div>
+ ${ds.slice(0,40).map(d=>{const c=crOf(d);return`<button class="li" data-d="${d}"><div class="m"><b>${fmt(d)}</b><small>${c.map(esc).join(', ')}</small></div><span class="arr">⬇</span></button>`}).join('')}</div>`;
+ document.body.appendChild(bg);
+ const info=()=>{const d=$('#ip_d').value,c=crOf(d);$('#ip_info').textContent=c.length?`${c.length} crane${c.length==1?'':'s'}: ${c.join(', ')}`:'No readings on this date'};info();
+ const go1=d=>{if(!d||!crOf(d).length){toast('No readings on this date');return}bg.remove();xdl('inspect',d)};
+ $('#ip_d').oninput=info;$('#ip_c').onclick=()=>bg.remove();$('#ip_ok').onclick=()=>go1($('#ip_d').value);
+ bg.addEventListener('click',e=>{if(e.target===bg)bg.remove();const b=e.target.closest('[data-d]');if(b)go1(b.dataset.d)})}
 
 // =====================================================================
 // 3. Wire rope change record
@@ -793,28 +851,28 @@ const xBrake=()=>xGrid('Brake Thruster & Leather','BRAKE THRUSTER AND BRAKE LEAT
  {title:'BRAKE THRUSTERS',rows:miscOf('Brake thruster')},{title:'BRAKE LEATHERS',rows:miscOf('Brake leather')}]);
 
 // =====================================================================
-// Furnace coil change record: one sheet per furnace (same layout as the crucible sheets)
+// Furnace coil change record: one sheet, every furnace (Furnace no · Coil change date · Top · Bottom · Center)
 // =====================================================================
 function xCoil(){
- const bk=xbook();
- const ids=FN.filter(f=>S.coil.some(r=>r.furnace===f)||FURN.find(x=>x.id===f).status==='In service');
- for(const f of ids){
-  const fu=FURN.find(x=>x.id===f),rows=S.coil.filter(r=>r.furnace===f).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-  const sh=bk.sheet(f,{land:1,footer:'Sheikhoo Steel  •  Furnace '+f+' Coil Replacement Record'});
-  [8,16,16,24,24,44].forEach((w,i)=>sh.w(i+1,w));
-  xTitle(sh,'COIL REPLACEMENT RECORD – FURNACE '+f,6);
-  sh.set(5,1,'Sheikhoo Steel (MELT SHOP) · '+fu.make+' · '+fu.cap,{i:1,sz:9,c:X_INK});
-  xBar(sh,6,6,'COIL CHANGE LOG');xHead(sh,7,['Sr No','Date of Changing','Name of side','Expansion Jumper Side (mm)','Expansion Taffle Side (mm)','Remarks']);sh.freeze=7;
-  const n=Math.max(rows.length,7);let r=8;
-  for(let i=0;i<n;i++,r+=3){const d=rows[i]||{},st=xs.td(i,{c:X_BLUE});
-   sh.set(r,1,i+1,xs.td(i));sh.set(r,2,xDate(d.date),xs.td(i,{nf:DATE_NF,c:X_BLUE}));sh.set(r,6,d.remark??null,{...st,h:'left'});
-   [['Top',d.tj,d.tt],['Center',d.cj,d.ct],['Bottom',d.bj,d.bt]].forEach((x,k)=>{
-    sh.set(r+k,3,x[0],xs.td(i));sh.set(r+k,4,typeof num(x[1])==='number'?num(x[1]):null,st);sh.set(r+k,5,typeof num(x[2])==='number'?num(x[2]):null,st);sh.h(r+k,20)});
-   sh.merge(r,1,r+2,1,xs.td(i));sh.merge(r,2,r+2,2,xs.td(i,{nf:DATE_NF,c:X_BLUE}));sh.merge(r,6,r+2,6,{...st,h:'left'})}
-  r+=1;const sg={b:1,sz:11,v:'top',w:1,bd:'thin'},t='\n\n\n\nName & Sign: ____________________';
-  sh.set(r,1,'Shift Incharge'+t,sg);sh.merge(r,1,r,3,sg);sh.set(r,4,'Shift Foreman'+t,{...sg,h:'center'});sh.merge(r,4,r,6,{...sg,h:'center'});sh.h(r,90);
-  r+=2;xBar(sh,r,6,'PRECAUTIONS DURING COIL CHANGE');r++;
-  PRECAUTIONS.forEach((p,i)=>{const st={sz:10,w:1,v:'top',h:'left'};sh.set(r,1,(i+1)+'. '+p,st);sh.merge(r,1,r,6,st);sh.h(r,Math.max(18,Math.ceil(p.length/100)*14+6));r++})}
+ const bk=XL.book(),sh=bk.sheet('Coil Change Record',{land:1,titles:'$4:$5',footer:'Sheikhoo Steel  •  Furnace Coil Change Record'});
+ const NB='454A4F',bd={l:'thin',r:'thin',t:'thin',b:'thin'};
+ const cs=(o={})=>({sz:12,c:'111111',bd,bc:NB,h:'center',v:'center',w:1,...o});
+ [14,20,15,15,15,15,15,15].forEach((w,i)=>sh.w(i+1,w));
+ const ttl={b:1,c:'000000',h:'center',v:'center',bd,bc:'C51F1F'};
+ sh.set(1,1,'Sheikhoo Steel Meltshop',{...ttl,sz:20});sh.merge(1,1,1,8,{...ttl,sz:20});sh.h(1,36);
+ sh.set(2,1,'Furnace Coil Change Record',{...ttl,sz:16,bc:'000000'});sh.merge(2,1,2,8,{...ttl,sz:16,bc:'000000'});sh.h(2,27.75);
+ const hd=cs({b:1,bg:X_GREY});
+ sh.set(4,1,'Furnace no',hd);sh.merge(4,1,5,1,hd);sh.set(4,2,'Coil change date',hd);sh.merge(4,2,5,2,hd);
+ [['Top',3],['Bottom',5],['Center',7]].forEach(([l,c])=>{sh.set(4,c,l,hd);sh.merge(4,c,4,c+1,hd);sh.set(5,c,'Jumper side (mm)',cs({b:1,sz:10,bg:X_GREY}));sh.set(5,c+1,'Taffle side (mm)',cs({b:1,sz:10,bg:X_GREY}))});
+ sh.h(4,24);sh.h(5,30);sh.freeze=5;
+ const fo=f=>{const i=FN.indexOf(f);return i<0?99:i};
+ const rows=[...S.coil].sort((a,b)=>fo(a.furnace)-fo(b.furnace)||(a.date||'').localeCompare(b.date||''));
+ const v=x=>{const n=num(x);return typeof n==='number'?n:null};
+ let r=6,g=-1,last=null;
+ rows.forEach(d=>{if(d.furnace!==last){g++;last=d.furnace}const bg=g%2?undefined:X_GREY;
+  sh.set(r,1,d.furnace||'',cs({b:1,bg}));sh.set(r,2,xDate(d.date),cs({bg,nf:DATE_NF}));
+  [d.tj,d.tt,d.bj,d.bt,d.cj,d.ct].forEach((x,k)=>sh.set(r,3+k,v(x),cs({bg})));sh.h(r,20);r++});
+ if(!rows.length){for(let c=1;c<=8;c++)sh.set(r,c,null,cs());r++}
  return bk}
 
 // =====================================================================
@@ -846,212 +904,8 @@ const XLS={
  rope:{name:'Wire rope stock record',file:'Wire_Rope_Stock_Record',fn:xRope},
  gear:{name:'Gear coupling and gearboxes stock record',file:'Gear_Coupling_and_Gearboxes_Stock_Record',fn:xGear},
  brake:{name:'Brake thruster and brake leather stock record',file:'Brake_Thruster_and_Brake_Leather_Stock_Record',fn:xBrake}};
-function xdl(k){try{const bytes=XLS[k].fn().build();dl(`${XLS[k].file}_${today()}.xlsx`,bytes,XMIME);toast('Excel file downloaded')}catch(e){console.error(e);toast('Could not create the Excel file')}}
+function xdl(k,arg){if(k==='inspect'&&arg===undefined)return pickInspectDate();try{const bytes=XLS[k].fn(arg).build();dl(`${XLS[k].file}_${k==='inspect'&&arg?arg:today()}.xlsx`,bytes,XMIME);toast('Excel file downloaded')}catch(e){console.error(e);toast('Could not create the Excel file')}}
 const xbtn=k=>`<button class="btn p" style="width:100%;margin-bottom:8px" onclick="xdl('${k}')">⬇ Download Excel – ${XLS[k].name}</button>`;
-
-// =====================================================================
-// Demands: new demand for approval + demand record (requisitions, pending, received, urgent, rejected, graphs)
-// =====================================================================
-const E=v=>esc(v==null?'':v);
-const dst=r=>r.status||'pending';
-let CUR_DEM='';
-
-Object.assign(C,{
- dline:{title:'Demand item',icon:'📝',add:'Add item to demand',
-  fields:[{k:'demand',t:'hidden'},{k:'name',l:'Name',t:'text',req:1},{k:'qty',l:'Qty',t:'number',req:1},{k:'uom',l:'Unit (NOS, KGS, RFT, MTR…)',t:'text',req:1},
-   {k:'usage',l:'Usage',t:'textarea'},{k:'remark',l:'Remarks',t:'textarea'},{k:'stock',l:'Stock available',t:'text'},{k:'code',l:'Item code (optional)',t:'text'}],
-  def:()=>({demand:CUR_DEM,uom:'NOS'})},
- ditem:{title:'Item',icon:'📦',add:'Add pending item',
-  fields:[{k:'desc',l:'Description',t:'text',req:1},{k:'code',l:'Item code',t:'text'},{k:'uom',l:'UOM',t:'text',req:1},{k:'qty',l:'Qty',t:'number',req:1},{k:'remark',l:'Remarks',t:'textarea'},{k:'req',l:'Req No',t:'text'}],
-  def:()=>({uom:'NOS'})},
- drej:{title:'Rejected item',icon:'⛔',add:'Add rejected item',
-  fields:[{k:'desc',l:'Rejected item',t:'text',req:1},{k:'code',l:'Item code',t:'text'},{k:'uom',l:'UOM',t:'text'},{k:'qty',l:'Rejected qty',t:'number'},{k:'req',l:'Req No',t:'text'},
-   {k:'wanted',l:'Replacement wanted',t:'text'},{k:'wqty',l:'Replacement qty',t:'text'},{k:'remark',l:'Remarks',t:'textarea'}],
-  def:()=>({wanted:'To be given',wqty:'To be given'})},
- dneed:{title:'Needs to demand',icon:'🛒',add:'Add item to the list',
-  fields:[{k:'name',l:'Name',t:'text',req:1},{k:'desc',l:'Description',t:'textarea'},{k:'uom',l:'Unit',t:'text',req:1},{k:'qty',l:'Qty',t:'number',req:1},{k:'usage',l:'Usage',t:'textarea'}],
-  def:()=>({uom:'NOS'})},
- dreq:{title:'Requisition',icon:'📋',add:'Add old requisition',
-  fields:[{k:'req',l:'Req No',t:'text',req:1},{k:'date',l:'Date',t:'date',req:1},{k:'appr',l:'Approved date',t:'date'},{k:'items',l:'Items',t:'number',req:1}],
-  def:()=>({date:today()})}
-});
-
-// small generic popup form (same look as the other forms)
-function askForm(title,FL,rec,onOk){
- const bg=document.createElement('div');bg.className='sheet-bg';
- bg.innerHTML=`<div class="sheet"><h2>${E(title)}</h2>${FL.map(f=>`<div class="fld"><label>${f.l}${f.req?' *':''}</label>${f.t==='textarea'?`<textarea id="a_${f.k}">${E(rec[f.k])}</textarea>`:`<input id="a_${f.k}" type="${f.t==='date'?'date':'text'}" value="${E(rec[f.k])}">`}</div>`).join('')}<div class="btns"><button class="btn" id="a_cancel">Cancel</button><button class="btn p" id="a_ok">Save</button></div></div>`;
- document.body.appendChild(bg);bg.addEventListener('click',e=>{if(e.target===bg)bg.remove()});
- $('#a_cancel').onclick=()=>bg.remove();
- $('#a_ok').onclick=()=>{const o={};FL.forEach(f=>o[f.k]=$('#a_'+f.k).value.trim());const miss=FL.find(f=>f.req&&!o[f.k]);if(miss){toast('Please fill: '+miss.l);return}onOk(o,()=>bg.remove())}}
-
-// ---------------------------------------------------------------- menus
-function demandsMenu(){
- const aw=S.dem.filter(d=>d.status==='awaiting').length,pend=S.ditem.filter(r=>dst(r)==='pending').length;
- shell('Demands',`<div class="menu"><button class="mbtn red" onclick="go('#/demands/new')"><span class="ic">📝</span><b>New demand for approval</b><span>${aw?aw+' awaiting approval':'Fill the demand sheet · download Excel'}</span></button>
- <button class="mbtn" onclick="go('#/demands/record')"><span class="ic">📊</span><b>Demand record</b><span>${pend} pending items · requisitions, received, urgent, rejected</span></button>${canEdit()?`<button class="mbtn" onclick="reqUpload()"><span class="ic">📤</span><b>Upload requisition sheet</b><span>Excel store requisition → all items go to Pending</span></button>`:''}</div>`)}
-
-function recordDash(){
- const n=k=>S.ditem.filter(k).length,aw=S.dem.filter(d=>d.status==='awaiting').length;
- const B=(h,ic,t,s)=>`<button class="mbtn" onclick="go('#/demands/record/${h}')"><span class="ic">${ic}</span><b>${t}</b><span>${s}</span></button>`;
- shell('Demand record',`<div class="menu">${B('summary','📋','Requisition Summary',`${S.dreq.length+S.dem.filter(d=>d.status!=='draft').length} requisitions${aw?' · '+aw+' awaiting approval':''}`)}
- ${B('pending','⏳','Pending Items',n(r=>dst(r)==='pending')+' items')}
- ${B('received','✅','Received Items',n(r=>dst(r)==='received')+' items')}
- ${B('urgent','🔥','Urgent Items',n(r=>dst(r)==='pending'&&r.urgent)+' items')}
- ${B('needs','🛒','Needs to Demand',S.dneed.length+' items')}
- ${B('rejected','⛔','Rejected Items',S.drej.length+' items')}
- ${B('graphs','📊','Graphs','Items, pending, received')}</div>`,{back:'#/demands'})}
-
-// ---------------------------------------------------------------- new demand for approval
-const dLines=id=>S.dline.filter(x=>x.demand===id);
-const dTag=d=>d.status==='approved'?`<span class="tag ok">${E(d.req)}</span>`:d.status==='awaiting'?'<span class="tag watch">AWAITING APPROVAL</span>':'<span class="tag gray">DRAFT</span>';
-function demandNew(){
- const rows=[...S.dem].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- shell('New demand for approval',`<div class="note" style="margin-top:0">Fill the demand sheet, download it as Excel, then save it. A saved demand appears in the Requisition Summary, where it is approved.</div>
- ${rows.length?rows.map(d=>`<button class="li" onclick="go('#/demands/d/${d.id}')"><div class="m"><b>${E(d.title)}</b><small>${fmt(d.date)} · ${dLines(d.id).length} item${dLines(d.id).length==1?'':'s'}</small></div>${dTag(d)}<span class="arr">›</span></button>`).join(''):'<div class="empty"><b>📝</b>No demand yet.</div>'}
- ${canEdit()?'<button class="btn p" style="width:100%;margin-top:6px" onclick="newDemand()">＋ New demand</button>':''}`,{back:'#/demands'})}
-function newDemand(){if(viewOnly())return;const last=[...S.dem].pop();
- const d={id:uid(),title:'OLD Furnace Demand List',date:today(),by:last?last.by:'Ubaid UR Rehman',status:'draft',req:'',appr:''};S.dem.push(d);save();go('#/demands/d/'+d.id)}
-function demandPage(id){
- const d=S.dem.find(x=>x.id===id);if(!d){go('#/demands/new');return}
- CUR_DEM=id;const L=dLines(id),locked=d.status==='approved',ed=canEdit()&&!locked,Y='background:#ffe45c;color:#222;';
- shell('Demand sheet',`<div class="card"><dl class="kv"><dt>Title</dt><dd>${E(d.title)}</dd><dt>Date</dt><dd>${fmt(d.date)}</dd><dt>Prepared by</dt><dd>${E(d.by)}</dd><dt>Status</dt><dd>${dTag(d)}</dd>${d.req?`<dt>Req No</dt><dd>${E(d.req)}</dd><dt>Approved</dt><dd>${fmt(d.appr)}</dd>`:''}</dl>
- ${ed?`<div class="btns" style="margin-top:8px"><button class="btn" onclick="editDemandHead('${id}')">Edit title / date / name</button></div>`:''}</div>
- <div class="sec">Items (${L.length})</div>
- ${L.length?L.map((r,i)=>`<button class="li" ${ed?`onclick="edit('dline','${r.id}')"`:''}><div class="m"><b>${i+1}. ${E(r.name)}</b><small>${E(r.qty)} ${E(r.uom)}${r.usage?' · Usage: '+E(r.usage):''}</small>${r.remark?`<div class="n">${E(r.remark)}</div>`:''}${r.stock?`<div class="n">Stock available: ${E(r.stock)}</div>`:''}</div>${ed?'<span class="arr">›</span>':''}</button>`).join(''):`<div class="empty"><b>📝</b>No items yet.${ed?'<br>Tap ＋ to add one.':''}</div>`}
- <div style="margin-top:12px">
- ${ed&&S.dneed.length?`<button class="btn" style="width:100%;margin-bottom:8px" onclick="pickNeeds('${id}')">Add from "Needs to Demand" list</button>`:''}
- <button class="btn p" style="width:100%;margin-bottom:8px" onclick="xdlDemand('${id}')">⬇ Download Excel – Demand sheet</button>
- ${canEdit()&&d.status==='draft'?`<button class="btn" style="width:100%;margin-bottom:8px;${Y}" onclick="saveDemand('${id}')">Save demand for approval</button>`:''}
- ${canEdit()&&d.status==='awaiting'?`<button class="btn" style="width:100%;margin-bottom:8px;${Y}" onclick="approveDemand('${id}')">Approve…</button>`:''}
- ${canEdit()&&!locked?`<button class="btn d" style="width:100%" onclick="delDemand('${id}')">Delete demand</button>`:''}</div>`,{back:'#/demands/new',fab:ed?'dline':''})}
-function editDemandHead(id){const d=S.dem.find(x=>x.id===id);if(!d||viewOnly())return;
- askForm('Demand sheet',[{k:'title',l:'Title',t:'text',req:1},{k:'date',l:'Date',t:'date',req:1},{k:'by',l:'Prepared by',t:'text'}],d,(o,close)=>{Object.assign(d,o);save();close();toast('Updated');render()})}
-function saveDemand(id){const d=S.dem.find(x=>x.id===id);if(!d||viewOnly())return;
- if(!dLines(id).length){toast('Add at least one item first');return}
- d.status='awaiting';save();toast('Saved – waiting for approval');go('#/demands/record/summary')}
-function delDemand(id){if(viewOnly())return;if(!confirm('Delete this demand and its items?'))return;S.dem=S.dem.filter(x=>x.id!==id);S.dline=S.dline.filter(x=>x.demand!==id);save();toast('Deleted');go('#/demands/new')}
-function approveDemand(id){const d=S.dem.find(x=>x.id===id);if(!d||viewOnly()||d.status==='approved')return;
- askForm('Approve demand',[{k:'appr',l:'Date of approval',t:'date',req:1},{k:'req',l:'Req No',t:'text',req:1}],{appr:today(),req:'STEEL-REQ-'},(o,close)=>{
-  const used=S.dreq.some(r=>r.req.toLowerCase()===o.req.toLowerCase())||S.dem.some(x=>x!==d&&x.req&&x.req.toLowerCase()===o.req.toLowerCase());
-  if(used&&!confirm('This Req No is already used. Continue?'))return;
-  d.req=o.req;d.appr=o.appr;d.status='approved';
-  dLines(id).forEach(l=>S.ditem.push({id:uid(),req:d.req,desc:l.name,code:l.code||'',uom:l.uom,qty:l.qty,remark:l.remark||'',usage:l.usage||'',status:'pending',demand:id}));
-  save();close();toast('Approved – items added to Pending Items');go('#/demands/record/summary')})}
-function pickNeeds(id){const d=S.dem.find(x=>x.id===id);if(!d||viewOnly())return;
- const bg=document.createElement('div');bg.className='sheet-bg';
- bg.innerHTML=`<div class="sheet"><h2>Add from "Needs to Demand"</h2>${S.dneed.map(n=>`<label class="li" style="gap:10px"><input type="checkbox" value="${n.id}" style="width:22px;height:22px"><div class="m"><b>${E(n.name||n.desc)}</b><small>${E(n.qty)} ${E(n.uom)}${n.usage?' · '+E(n.usage):''}</small></div></label>`).join('')}<div class="btns"><button class="btn" id="a_cancel">Cancel</button><button class="btn p" id="a_ok">Add selected</button></div></div>`;
- document.body.appendChild(bg);bg.addEventListener('click',e=>{if(e.target===bg)bg.remove()});$('#a_cancel').onclick=()=>bg.remove();
- $('#a_ok').onclick=()=>{const ids=[...bg.querySelectorAll('input:checked')].map(x=>x.value);ids.forEach(i=>{const n=S.dneed.find(x=>x.id===i);if(n)S.dline.push({id:uid(),demand:id,name:n.name||n.desc,qty:n.qty,uom:n.uom,remark:n.name?(n.desc||''):(n.remark||''),usage:n.usage||'',stock:'',code:''})});save();bg.remove();toast(ids.length?ids.length+' item(s) added':'Nothing selected');render()}}
-
-// ---------------------------------------------------------------- Requisition Summary
-const dCnt=q=>{const k=String(q||'').toLowerCase(),m=(x)=>String(x.req||'').toLowerCase()===k;return{rc:S.ditem.filter(x=>m(x)&&dst(x)==='received').length,p:S.ditem.filter(x=>m(x)&&dst(x)==='pending').length,rj:S.drej.filter(m).length}};
-const dReqRows=()=>[...S.dreq.map(r=>({k:'l',id:r.id,req:r.req,date:r.date,appr:r.appr,items:+r.items||0,aw:false})),
- ...S.dem.filter(d=>d.status!=='draft').map(d=>({k:'d',id:d.id,req:d.req,date:d.date,appr:d.appr,items:dLines(d.id).length,aw:d.status==='awaiting',title:d.title}))];
-function dSummary(){
- const rows=dReqRows(),newest=(SORTDIR.dsum||'new')==='new';
- rows.forEach((r,i)=>r.i=i);rows.sort((a,b)=>{let x=(a.date||'').localeCompare(b.date||'')||a.i-b.i;return newest?-x:x});
- const total=rows.reduce((a,r)=>a+r.items,0),aw=rows.filter(r=>r.aw).length;
- shell('Requisition Summary',`<div class="sum"><div><b>${rows.length}</b>requisitions</div><div><b>${total}</b>items</div><div><b>${aw}</b>awaiting approval</div></div>${canEdit()?`<button class="btn" style="width:100%;margin-bottom:10px" onclick="reqUpload()">📤 Upload requisition sheet (Excel)</button>`:''}${sortSeg('dsum')}
- ${rows.map(r=>r.aw?`<div class="li dc yel" onclick="go('#/demands/d/${r.id}')"><div class="m"><b>Saved demand – awaiting approval</b><small>${E(r.title)} · ${fmt(r.date)} · ${r.items} item${r.items==1?'':'s'}</small></div>${canEdit()?`<button class="btn p" style="flex:0 0 auto;padding:10px 16px" onclick="event.stopPropagation();approveDemand('${r.id}')">Approve</button>`:''}</div>`
-  :`<div class="li dc" onclick="${r.k==='d'?`go('#/demands/d/${r.id}')`:(canEdit()?`edit('dreq','${r.id}')`:'')}"><div class="m"><b>${E(r.req)}</b><small>${fmt(r.date)} · approved ${fmt(r.appr)}</small>${(()=>{const c=dCnt(r.req);return `<small>✅ ${c.rc} received · ⛔ ${c.rj} rejected · ⏳ ${c.p} pending</small>`})()}</div><div style="text-align:right"><b>${r.items}</b><small>items</small></div></div>`).join('')}
- <div class="note">Notes:<br>Items = all item rows on the requisition, including rows later rejected or cancelled.<br>Received + Rejected + Pending can be less than Items because a cancelled row (STEEL-REQ-4448 Sr 17) is counted in neither.<br>STEEL-REQ-4137 (handwritten page, rows 34-38, all struck through) is not included.</div>`,{back:'#/demands/record',fab:'dreq'})}
-
-// ---------------------------------------------------------------- Pending / Received / Urgent
-function dCard(r,mode,sr){
- const ed=canEdit()&&mode!=='received',red=r.rej&&mode!=='received';
- const b=(c,l,cl)=>`<button class="${cl}" onclick="event.stopPropagation();dAct('${r.id}','${c}')">${l}</button>`;
- const acts=!ed?'':mode==='pending'?`<div class="acts">${r.urgent?'':b('urgent','🔥 Urgent','a-u')}${r.rej?'':b('rejected','⛔ Rejected','a-r')}${b('received','✅ Received','a-g')}</div>`
-  :`<div class="acts">${b('received','✅ Received','a-g')}${r.rej?'':b('rejected','⛔ Rejected','a-r')}</div>`;
- const tags=`${r.urgent&&mode==='pending'?'<span class="tag watch">URGENT</span> ':''}${red?'<span class="tag over">REJECTED</span>':''}`;
- return `<div class="li dc ${red?'redrow':''}" ${ed?`onclick="edit('ditem','${r.id}')"`:''}><div class="m"><b>${sr}. ${E(r.desc)}</b><small>${[r.code,`${r.qty} ${r.uom}`,r.req||'no Req No'].filter(Boolean).map(E).join(' · ')}</small>${r.remark?`<div class="n">${E(r.remark)}</div>`:''}${r.usage?`<div class="n">Usage: ${E(r.usage)}</div>`:''}${mode==='received'&&r.recv?`<div class="n">Received ${fmt(r.recv)}</div>`:''}${tags?`<div style="margin-top:5px">${tags}</div>`:''}${acts}</div></div>`}
-function dItemsPage(mode){
- const T={pending:'Pending Items',received:'Received Items',urgent:'Urgent Items'}[mode];
- let all=S.ditem.filter(r=>mode==='received'?dst(r)==='received':dst(r)==='pending'&&(mode!=='urgent'||r.urgent));
- if(mode==='received'){all=all.map((r,i)=>[r,i]).sort((a,b)=>(a[0].rseq||0)-(b[0].rseq||0)||a[1]-b[1]).map(x=>x[0])}
- let rows=all.map((r,i)=>({r,sr:i+1}));
- const reqs=[...new Set(all.map(r=>r.req||'No Req No'))],f=FILT['d_'+mode]||'all';
- if(f!=='all')rows=rows.filter(x=>(x.r.req||'No Req No')===f);
- if(Q){const q=Q.toLowerCase();rows=rows.filter(x=>JSON.stringify(x.r).toLowerCase().includes(q))}
- if(mode==='received'&&(SORTDIR.drecv||'new')==='new')rows.reverse();
- shell(T,`<div class="sum"><div><b>${all.length}</b>total items</div><div><b>${rows.length}</b>shown</div></div>
- ${mode==='received'?sortSeg('drecv'):''}
- <div class="chips"><button class="chip ${f==='all'?'on':''}" onclick="FILT['d_${mode}']='all';render()">All</button>${reqs.map((x,i)=>`<button class="chip ${f===x?'on':''}" onclick="FILT['d_${mode}']=this.dataset.v;render()" data-v="${E(x)}">${E(x)}</button>`).join('')}</div>
- <input class="search" type="search" placeholder="Search…" value="${E(Q)}" oninput="Q=this.value;render()" id="q_d_${mode}">
- ${rows.length?rows.map(x=>dCard(x.r,mode,x.sr)).join(''):'<div class="empty"><b>📦</b>No items.</div>'}
- <div class="note">${mode==='pending'?'Tap Urgent, Rejected or Received on an item. An urgent item is also shown on the Urgent Items page.':mode==='urgent'?'The same item as on the Pending page: receiving it here moves it out of Pending and Urgent.':'View only.'}</div>`,{back:'#/demands/record',fab:mode==='pending'?'ditem':''});restoreSearch('d_'+mode)}
-function dAct(id,act){if(viewOnly())return;const r=S.ditem.find(x=>x.id===id);if(!r)return;
- if(act==='urgent'){if(r.urgent)return;r.urgent=true;save();toast('Added to Urgent items');render()}
- else if(act==='received'){if(!confirm(`Mark "${r.desc}" as received?`))return;r.status='received';r.recv=today();r.rseq=Math.max(0,...S.ditem.map(x=>x.rseq||0))+1;save();toast('Moved to Received items');render()}
- else if(act==='rejected'){if(r.rej)return;if(!confirm(`Reject "${r.desc}"?`))return;r.rej=true;
-  const j={id:uid(),item:r.id,desc:r.desc,code:r.code||'',uom:r.uom,qty:r.qty,req:r.req||'',wanted:'To be given',wqty:'To be given',remark:r.remark||''};S.drej.push(j);save();toast('Marked rejected – copy added to Rejected items');render();edit('drej',j.id)}}
-
-// ---------------------------------------------------------------- Rejected, Needs to Demand
-function dRejected(){
- const rows=[...S.drej];
- shell('Rejected Items',`<div class="sum"><div><b>${rows.length}</b>rejected items</div></div>
- ${rows.length?rows.map((r,i)=>{const it=r.item&&S.ditem.find(x=>x.id===r.item);return `<div class="li dc redrow" ${canEdit()?`onclick="edit('drej','${r.id}')"`:''}><div class="m"><b>${i+1}. ${E(r.desc)}</b><small>${[r.code,`${r.qty} ${r.uom}`.trim(),r.req].filter(Boolean).map(E).join(' · ')}</small><div class="n">Replacement wanted: ${E(r.wanted)||'–'} · Replacement qty: ${E(r.wqty)||'–'}</div>${r.remark?`<div class="n">${E(r.remark)}</div>`:''}${it&&dst(it)==='received'?'<div style="margin-top:5px"><span class="tag ok">ITEM RECEIVED LATER</span></div>':''}</div></div>`}).join(''):'<div class="empty"><b>⛔</b>No rejected items.</div>'}
- <div class="note">When the replacement is received, open the item and tap Delete to remove it from this list.</div>`,{back:'#/demands/record',fab:'drej'})}
-function dNeeds(){
- shell('Needs to Demand',`<div class="sum"><div><b>${S.dneed.length}</b>items</div></div>
- ${S.dneed.length?S.dneed.map((r,i)=>`<div class="li dc" ${canEdit()?`onclick="edit('dneed','${r.id}')"`:''}><div class="m"><b>${i+1}. ${E(r.name||r.desc)}</b><small>${E(r.qty)} ${E(r.uom)}${r.usage?' · Usage: '+E(r.usage):''}</small>${r.name&&r.desc?`<div class="n">${E(r.desc)}</div>`:''}</div></div>`).join(''):'<div class="empty"><b>🛒</b>Nothing to demand.</div>'}
- <div class="note">These items are waiting to be put on a new demand. Open a demand sheet and tap "Add from Needs to Demand list".</div>`,{back:'#/demands/record',fab:'dneed'})}
-
-// ---------------------------------------------------------------- Graphs
-function dGraphs(){
- const rows=dReqRows().filter(r=>!r.aw).sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(r=>{
-  const p=S.ditem.filter(x=>x.req===r.req&&dst(x)==='pending'&&!x.rej).length,rc=S.ditem.filter(x=>x.req===r.req&&dst(x)==='received').length;
-  return{req:r.req,items:r.items,p,rc,rj:Math.max(0,r.items-p-rc)}});
- const T=rows.reduce((a,r)=>({items:a.items+r.items,p:a.p+r.p,rc:a.rc+r.rc,rj:a.rj+r.rj}),{items:0,p:0,rc:0,rj:0});
- const mx=Math.max(1,...rows.map(r=>r.items)),aw=S.dem.filter(d=>d.status==='awaiting').length,ap=rows.length;
- const col={p:'var(--amber)',rc:'var(--green)',rj:'var(--red)'};
- const pie=(parts)=>{const t=parts.reduce((a,x)=>a+x[1],0)||1;let c=0;const g=parts.map(x=>{const s=c;c+=x[1]/t*100;return `${x[2]} ${s}% ${c}%`}).join(',');
-  return `<div style="display:flex;gap:14px;align-items:center"><div class="pie" style="background:conic-gradient(${g})"></div><div>${parts.map(x=>`<div style="font-size:13px;margin:3px 0"><span class="dot" style="background:${x[2]}"></span>${x[0]}: <b>${x[1]}</b></div>`).join('')}</div></div>`};
- const leg=`<div style="font-size:12px;margin-bottom:6px"><span class="dot" style="background:${col.p}"></span>Pending <span class="dot" style="background:${col.rc}"></span>Received <span class="dot" style="background:${col.rj}"></span>Rejected / Cancelled</div>`;
- shell('Graphs',`<div class="card"><h3>Items per requisition</h3>${rows.map(r=>`<div class="gr"><span>${E(r.req.replace('STEEL-REQ-',''))}</span><div class="bar"><i style="width:${r.items/mx*100}%;background:var(--blue)"></i></div><b>${r.items}</b></div>`).join('')}</div>
- <div class="card"><h3>Pending vs received per requisition</h3>${leg}${rows.map(r=>`<div class="gr"><span>${E(r.req.replace('STEEL-REQ-',''))}</span><div class="bar"><div style="width:${r.items/mx*100}%;display:flex;height:100%;min-width:6px"><i style="width:${r.rc/(r.items||1)*100}%;background:${col.rc}"></i><i style="width:${r.p/(r.items||1)*100}%;background:${col.p}"></i><i style="width:${r.rj/(r.items||1)*100}%;background:${col.rj}"></i></div></div><b>${r.items}</b></div>`).join('')}</div>
- <div class="card"><h3>Item status (all requisitions)</h3>${pie([['Pending',T.p,col.p],['Received',T.rc,col.rc],['Rejected / Cancelled',T.rj,col.rj]])}</div>
- <div class="card"><h3>Requisition approval status</h3>${pie([['Approved',ap,col.rc],['Pending approval',aw,col.p]])}</div>
- <div class="card"><h3>Numbers</h3><div class="tw"><table><tr><th>Req No</th><th>Items</th><th>Pending</th><th>Received</th><th>Rejected / Cancelled</th></tr>${rows.map(r=>`<tr><td>${E(r.req)}</td><td class="c">${r.items}</td><td class="c">${r.p}</td><td class="c">${r.rc}</td><td class="c">${r.rj}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="c"><b>${T.items}</b></td><td class="c"><b>${T.p}</b></td><td class="c"><b>${T.rc}</b></td><td class="c"><b>${T.rj}</b></td></tr></table></div></div>
- <div class="note">Pending and Received counts come from the Pending Items and Received Items pages and update by themselves. Rejected / Cancelled = items − pending − received. Items still pending but marked rejected count as rejected.</div>`,{back:'#/demands/record'})}
-
-function demandsRoute(p){const b=p[1],c=p[2];
- if(!b)return demandsMenu();
- if(b==='new')return demandNew();
- if(b==='d')return demandPage(c);
- if(b==='record'){
-  if(!c)return recordDash();
-  if(c==='summary')return dSummary();
-  if(c==='pending'||c==='received'||c==='urgent')return dItemsPage(c);
-  if(c==='needs')return dNeeds();
-  if(c==='rejected')return dRejected();
-  if(c==='graphs')return dGraphs();
-  return recordDash()}
- return demandsMenu()}
-
-// ---------------------------------------------------------------- Excel: the demand sheet (same layout as Demand_Format.xlsx, both sheets)
-function xDemand(d){
- const L=dLines(d.id),bk=XL.book(),FN_='Times New Roman',bd='thin';
- const lines=(t,w)=>String(t==null?'':t).split('\n').reduce((a,s)=>a+Math.max(1,Math.ceil(s.length/(w/1.5))),0);
- const mk=(name,stock)=>{
-  const W=stock?[8.9,42.1,62,33.7,58,24]:[8.9,42.1,62,33.7,58],nc=W.length,sh=bk.sheet(name,{land:1});W.forEach((w,i)=>sh.w(i+1,w));
-  const T={n:FN_,sz:22,b:1,h:'center',v:'center',bd};
-  sh.set(1,1,'Sheikhoo Steel (Mechanical Furnace)',T);sh.merge(1,1,1,nc,T);sh.h(1,27);
-  const T2={n:FN_,sz:22,h:'center',v:'center',bd};sh.set(2,1,d.title||'Furnace Demand List',T2);sh.merge(2,1,2,nc,T2);sh.h(2,27.75);
-  const H={n:FN_,sz:16,b:1,h:'center',v:'center',bd};['SrNo','Name ','Remarks','Qty / Unit','Usage'].concat(stock?['Stock Available']:[]).forEach((x,i)=>sh.set(3,i+1,x,H));sh.h(3,20.25);
-  const n=Math.max(17,L.length),Dc={n:FN_,sz:14,h:'center',v:'center',w:1,bd};
-  for(let i=0;i<n;i++){const r=4+i,l=L[i];
-   const vals=l?[i+1,l.name,l.remark,`${l.qty} ${l.uom}`,l.usage].concat(stock?[l.stock]:[]):[];
-   for(let c=0;c<nc;c++)sh.set(r,c+1,vals[c]===''?null:(vals[c]??null),Dc);
-   sh.h(r,l?Math.max(18.75,Math.max(...vals.map((v,c)=>lines(v,W[c])))*18+3):18.75)}
-  const r0=4+n,P={n:FN_,sz:14,h:'center'};
-  sh.set(r0,2,'Date: ',P);sh.set(r0,3,fmt(d.date),{n:FN_,sz:14,h:'left'});
-  const s=r0+4;sh.set(s,3,'_______________________',P);sh.merge(s,3,s,4,P);sh.set(s,5,'_______________________',P);
-  sh.set(s+1,2,'Prepared by ',P);sh.set(s+1,3,'Manager',P);sh.merge(s+1,3,s+1,4,P);sh.set(s+1,5,'Director Projects',P);
-  sh.set(s+2,2,d.by||'',P)};
- mk('Demand',false);mk('Demand with Stock',true);return bk}
-function xdlDemand(id){const d=S.dem.find(x=>x.id===id);if(!d)return;
- if(!dLines(id).length){toast('Add at least one item first');return}
- try{dl(`Demand_${today()}.xlsx`,xDemand(d).build(),XMIME);toast('Excel file downloaded')}catch(e){console.error(e);toast('Could not create the Excel file')}}
 
 // ---------- rope change -> one rope moves from stock to Consumed (changes dated 06-Nov-2026 or later, not Crane 1)
 const CONS_FROM='2026-11-06';
@@ -1068,80 +922,11 @@ function undoConsume(r){
  const st=u.stk&&S.ropeStock.find(x=>x.id===u.stk);if(st)st.qty=(+st.qty||0)+1;
  S.ropeUsed=S.ropeUsed.filter(x=>x!==u)}
 
-// ---------- upload a store requisition sheet (.xlsx) -> requisition + pending items
-async function xlsxRead(buf){
- const u=new Uint8Array(buf),dv=new DataView(buf);let e=-1;
- for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
- if(e<0)throw new Error('not an xlsx file');
- const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={};
- for(let i=0;i<n;i++){if(dv.getUint32(p,true)!==0x02014b50)break;
-  const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
-  const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));files[name]={meth,cs,off};p+=46+nl+el+cl}
- const get=async nm=>{const f=files[nm];if(!f)return null;const o=f.off,start=o+30+dv.getUint16(o+26,true)+dv.getUint16(o+28,true),raw=u.subarray(start,start+f.cs);
-  if(f.meth===0)return new TextDecoder().decode(raw);
-  const ds=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new TextDecoder().decode(await new Response(ds).arrayBuffer())};
- const X=t=>new DOMParser().parseFromString(t,'application/xml');
- const sst=[];const ss=await get('xl/sharedStrings.xml');
- if(ss)X(ss).querySelectorAll('si').forEach(si=>sst.push([...si.querySelectorAll('t')].map(t=>t.textContent).join('')));
- let sheet='xl/worksheets/sheet1.xml';
- if(!files[sheet])sheet=Object.keys(files).filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort()[0];
- if(!sheet)throw new Error('no sheet found');
- const rows={};
- X(await get(sheet)).querySelectorAll('c').forEach(c=>{
-  const m=/^([A-Z]+)(\d+)$/.exec(c.getAttribute('r'));if(!m)return;
-  let col=0;for(const ch of m[1])col=col*26+ch.charCodeAt(0)-64;
-  const t=c.getAttribute('t'),vEl=c.querySelector('v');let v=null;
-  if(t==='s')v=sst[+vEl.textContent];else if(t==='inlineStr')v=[...c.querySelectorAll('t')].map(x=>x.textContent).join('');
-  else if(vEl){v=vEl.textContent;if(t==='n'||!t){const x=+v;if(v!==''&&!isNaN(x))v=x}}
-  if(v===null||v==='')return;(rows[+m[2]]=rows[+m[2]]||{})[col]=v});
- return rows}
-function xlDateIso(v){
- if(v==null||v==='')return '';
- if(typeof v==='number'&&v>20000&&v<80000)return new Date(Date.UTC(1899,11,30)+Math.round(v)*864e5).toISOString().slice(0,10);
- const t=String(v).trim();let m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
- m=/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/.exec(t);if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
- const d=Date.parse(t+' UTC');return isNaN(d)?'':new Date(d).toISOString().slice(0,10)}
-function reqParse(rows){
- const cells=[];for(const r in rows)for(const c in rows[r])cells.push({r:+r,c:+c,v:rows[r][c]});
- const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9#]/g,'');
- const right=lab=>{const L=cells.find(x=>typeof x.v==='string'&&norm(x.v)===lab);if(!L)return '';
-  const nx=cells.filter(x=>x.r===L.r&&x.c>L.c).sort((a,b)=>a.c-b.c)[0];return nx?nx.v:''};
- const req=String(right('requisition#')||right('requisitionno')||'').trim();
- const date=xlDateIso(right('requisitiondate')),appr=xlDateIso(right('approveddate'));
- const H=cells.find(x=>typeof x.v==='string'&&norm(x.v)==='description');if(!H)throw new Error('Could not find the "Description" column');
- const hdr={};cells.filter(x=>x.r===H.r).forEach(x=>hdr[norm(x.v)]=x.c);
- if(!hdr.quantity)throw new Error('Could not find the "Quantity" column');
- const items=[];
- for(let r=H.r+1;;r++){const row=rows[r];if(!row)break;
-  const sr=row[hdr.srno||1];if(typeof sr!=='number')break;
-  const g=k=>hdr[k]?row[hdr[k]]:'';const clean=v=>String(v==null?'':v).replace(/\s*\n\s*/g,'; ').trim();
-  items.push({desc:clean(g('description')),code:clean(g('itemcode')),uom:clean(g('uom')),qty:+g('quantity')||0,remark:clean(g('remarks'))})}
- return{req,date,appr,items}}
-function reqUpload(){
- if(viewOnly())return;
- const inp=document.createElement('input');inp.type='file';inp.accept='.xlsx';
- inp.onchange=async()=>{const f=inp.files[0];if(!f)return;
-  try{const d=reqParse(await xlsxRead(await f.arrayBuffer()));if(!d.items.length)throw new Error('No item rows found under the header');reqPreview(d)}
-  catch(e){console.error(e);toast('Could not read this sheet: '+e.message)}};
- inp.click()}
-function reqPreview(d){
- const bg=document.createElement('div');bg.className='sheet-bg';
- bg.innerHTML=`<div class="sheet"><h2>Requisition sheet</h2>
- <div class="fld"><label>Req No *</label><input id="u_req" value="${E(d.req)}"></div>
- <div class="fld"><label>Requisition date</label><input id="u_date" type="date" value="${E(d.date)}"></div>
- <div class="fld"><label>Approved date *</label><input id="u_appr" type="date" value="${E(d.appr)}"></div>
- <div class="note" style="margin:0 0 8px">${d.items.length} item${d.items.length==1?'':'s'} will go to <b>Pending Items</b>:</div>
- ${d.items.map((r,i)=>`<div class="li" style="cursor:default"><div class="m"><b>${i+1}. ${E(r.desc)}</b><small>${E(r.qty)} ${E(r.uom)}${r.code?' · '+E(r.code):''}</small>${r.remark?`<div class="n">${E(r.remark)}</div>`:''}</div></div>`).join('')}
- <div class="btns"><button class="btn" id="u_cancel">Cancel</button><button class="btn p" id="u_ok">Add to Pending</button></div></div>`;
- document.body.appendChild(bg);bg.addEventListener('click',e=>{if(e.target===bg)bg.remove()});$('#u_cancel').onclick=()=>bg.remove();
- $('#u_ok').onclick=()=>{
-  const req=$('#u_req').value.trim(),date=$('#u_date').value,appr=$('#u_appr').value;
-  if(!req){toast('Please enter the Req No');return}if(!appr){toast('Please enter the approved date');return}
-  const low=req.toLowerCase();
-  if(S.dreq.some(r=>r.req.toLowerCase()===low)||S.dem.some(x=>x.req&&x.req.toLowerCase()===low)){toast('This Req No is already in the record – nothing added');return}
-  S.dreq.push({id:uid(),req,date:date||appr,appr,items:d.items.length});
-  d.items.forEach(r=>S.ditem.push({id:uid(),req,desc:r.desc,code:r.code,uom:r.uom,qty:r.qty,remark:r.remark,status:'pending'}));
-  save();bg.remove();toast(d.items.length+' items added to Pending Items');go('#/demands/record/pending')}}
+// ---------- about this app
+function about(){shell('About this app',`<div class="hero" style="text-align:center"><img class="brand" src="icons/sheikhoo-steel-logo.jpg" alt="Sheikhoo Steel"><img src="icons/icon-192.png" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><b>Mechanical Maintenance Data</b><span>Induction furnaces · EOT cranes</span></div>
+ <div class="card"><h3>About</h3><p style="margin:0 0 10px">This app is made for Induction furnace and EOT cranes working in Sheikhoo Sugar Mills (Steel Division) Meltshop only.</p>
+ <p style="margin:0">It keeps the meltshop's mechanical maintenance history in one place: furnace coil changes and service, crane wire rope changes and inspections, crane measurements, shut down work and stock of spares. Readings are checked against the standard limits as they are entered, so a worn rope or a short stock item shows up straight away, and every record can be downloaded as a ready-to-sign Excel sheet. The app works without internet; records are saved on the phone and, when online, shared through live sync.</p></div>
+ <div class="card"><h3>Developer</h3><dl class="kv"><dt>Made by</dt><dd>Ubaid UR Rehman</dd><dt>Designation</dt><dd>Mechanical Engineer</dd></dl></div>`)}
 
 // ---------- router
 function render(){const p=(location.hash||'#/home').replace(/^#\//,'').split('/').map(decodeURIComponent);
@@ -1151,10 +936,10 @@ function render(){const p=(location.hash||'#/home').replace(/^#\//,'').split('/'
  if(a==='info')return info(b);
  if(a==='meas')return meas();
  if(a==='records'){if(!b)return records();if(b==='inspect')return p[2]?inspectCrane(p[2]):inspectIndex();if(b==='coil')return listPage('coil','#/records',precHtml());return listPage(b,'#/records')}
- if(a==='demands')return demandsRoute(p);
+ if(a==='about')return about();
  if(a==='stocks'){if(!b)return stocks();if(b==='spares')return listPage('spares','#/stocks');if(b==='misc')return listPage('misc','#/stocks');if(b==='furnace')return listPage('fstock','#/stocks');return ropePage()}
  home()}
-window.addEventListener('hashchange',()=>{Q='';PRESET={};render();window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{document.querySelectorAll('.sheet-bg').forEach(e=>e.remove());Q='';PRESET={};render();window.scrollTo(0,0)});
 render();
 pull();setInterval(()=>{if(!GH.token)pull()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
 </script>
