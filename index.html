@@ -48,7 +48,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.4 Arial,Helvetica,sans-se
 .chip.on{background:var(--red);border-color:var(--red);color:#fff}
 .search{width:100%;padding:11px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;margin-bottom:10px}
 .fab{position:fixed;right:max(16px,calc(50% - 224px));bottom:calc(88px + env(safe-area-inset-bottom));z-index:12;width:56px;height:56px;border-radius:28px;border:0;background:var(--red);color:#fff;font-size:30px;box-shadow:0 4px 12px #0006;cursor:pointer}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:11}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:11}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0 7px;font-size:10.5px;color:var(--mute);text-decoration:none;font-weight:bold}
 .nav a span{font-size:21px}.nav a.on{color:var(--red)}
 table{border-collapse:collapse;width:100%;font-size:13px}
@@ -112,6 +112,32 @@ body{background:var(--bg)}
 .li:hover,.mbtn:hover{box-shadow:0 2px 8px #0002}.btn:hover{filter:brightness(.96)}
 .tw{margin:0}table{font-size:14px}
 }
+
+/* ---------- demands */
+.fld label.pick{display:flex;font-weight:normal;color:var(--ink);align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:16px;cursor:pointer}.fld .pick input{width:20px;height:20px;margin:0;accent-color:var(--red)}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card h3{margin:0 0 6px;font-size:16px}
+.btn[disabled]{opacity:.45;cursor:default}
+.dcard .dh b{display:block;font-size:16px}.dcard .dh small{color:var(--mute)}.dcard .n{font-size:13px;color:var(--mute)}
+.dbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dbtns .btn{padding:11px 6px;font-size:14px}
+.dprev{max-width:1100px!important}
+.dpaper{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.dscale{width:1050px;transform-origin:0 0;padding:16px}
+.dpage{font-family:'Times New Roman',Times,serif;color:#000;background:#fff}
+.dt{width:100%;border-collapse:collapse;table-layout:fixed}
+.dt th,.dt td{background:#fff!important;color:#000!important;position:static!important;border:1px solid #000;text-align:center;vertical-align:middle;padding:3px 6px;word-wrap:break-word}
+.dt .t1{font-size:22pt;font-weight:bold}.dt .t2{font-size:22pt;font-weight:normal}
+.dt .hd th{font-size:16pt}.dt td{font-size:14pt;height:25px}
+.ddate{font-size:14pt;margin:22px 0 0 9%}
+.dsig{display:flex;justify-content:space-around;font-size:14pt;text-align:center;margin-top:46px;line-height:1.5}.dsig .ln{display:block;min-height:1.5em}
+#printArea{display:none}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ body{background:#fff!important}
+ body>*:not(#printArea){display:none!important}
+ #printArea{display:block!important}
+ #printArea .dt td{height:22px}
+}
+@media (min-width:900px){.dbtns{grid-template-columns:repeat(4,1fr)}.pad>.card.dcard{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -151,6 +177,7 @@ for(const n of ['Couplings','Brake Drums'])((o.dims&&o.dims[n])||[]).forEach(r=>
 (o.maint||[]).forEach(r=>{if(r.month!==undefined){if(!r.date)r.date=r.month;delete r.month}});
 // one time (Dec 2026): every stock quantity starts again from 0 – gear couplings & drums keep their numbers
 if(!o.stockZero){(o.ropeStock||[]).forEach(r=>{r.qty=0});(o.misc||[]).forEach(r=>{r.store=0;r.shop=0});(o.fstock||[]).forEach(r=>{r.store=0});o.stockZero=1;MIG_SAVE=true}
+if(!Array.isArray(o.mdem))o.mdem=[];if(!o.mdraft||!Array.isArray(o.mdraft.lines))o.mdraft={date:'',lines:[]};
 return o}
 let S=(()=>{try{const t=localStorage.getItem(KEY);if(t)return JSON.parse(t)}catch(e){}return seed()})();
 for(const k in D.seed)if(!S[k])S[k]=[];
@@ -290,7 +317,7 @@ const C={
 };
 
 // ---------- app shell
-const ROUTES=[['home','🏠','Home'],['equip','🏭','Equipment'],['meas','📏','Measure'],['records','📋','Records'],['stocks','📦','Stocks'],['about','ℹ️','About']];
+const ROUTES=[['home','🏠','Home'],['equip','🏭','Equipment'],['meas','📏','Measure'],['records','📋','Records'],['stocks','📦','Stocks'],['demands','📝','Demands'],['about','ℹ️','About']];
 let FILT={}, Q='', SORTDIR={};
 const sortSeg=key=>`<div class="seg">${[['new','Newest first'],['old','Oldest first']].map(([v,l])=>`<button class="${(SORTDIR[key]||'new')===v?'on':''}" onclick="SORTDIR['${key}']='${v}';render()">${l}</button>`).join('')}</div>`;
 function shell(title,body,{back,fab,right}={}){
@@ -663,7 +690,7 @@ function xRope(){
 
 // =====================================================================
 // 2. Wire rope inspection report – daily format (Format_wire_rope_inspection_daily.xlsx)
-//    Page 1 = only the cranes / hoists read on the chosen date, page 2 = every reading
+//    Page 1 = every crane 0-8 (grey = not read that day, red = at discard limit), page 2 = every reading
 // =====================================================================
 const INS_GROUPS=[['Billet crane\n(crane no#1)',[0]],['Scrap yard\n(Crane no 2)',[1,2]],['Scrap yard\n(Crane no 3)',[3,4]],['Scrap yard\n(Crane no 4)',[5]],['Scrap yard\n(Crane no 5)',[6]],['Ladel Crane\n(Crane no #6)',[7,8]],['Ladel Crane\n(Crane no #7)',[9,10]],['Ladel Crane\n(Crane no #8)',[11,12,13]],['Scrab yard  crane\n(Crane no #0)',[14,15]]];
 const INS_CAP=['10 TON','15 TON','10 TON','Busbar side carriage 20 TON hoist','Cabin side carriage 20 TON hoist','15 TON','15 TON','50 TON','20 TON','50 TON','20 TON','70 TON','70 TON','30 TON','Cabin side 15 TON hoist','Busbar side 15 TON hoist'];
@@ -689,26 +716,39 @@ function xInspect(day){
  sh.set(3,10,xDate(day),cs({b:1,sz:20,nf:DATE_NF}));sh.merge(3,10,3,11,cs({b:1,sz:20,nf:DATE_NF}));sh.h(3,33.75);
  ['Sr. No','Section','Capacity (Tons)',"Std. Define in SOP'S",'Length','Actual Installed','Current Size','%Age Reduction',"Std. Discraded ROPE Dia(mm) in SOP'S",'Last Installation Date','Remarks']
   .forEach((l,i)=>sh.set(4,i+1,l,cs({b:1,sz:12,bg:X_GREY})));sh.h(4,61.5);
- // readings of the chosen day, one per crane + hoist (the last one entered wins)
+ // every crane and hoist is listed. Not read on this day -> light grey cells + last inspection in remarks.
+ // Reached the discard limit -> red cells.
  const read={};S.inspect.filter(x=>x.date===day).forEach(x=>{read[x.crane+'|'+x.hoist]=x});
+ const lastBefore=(crane,hoist)=>S.inspect.filter(x=>x.crane===crane&&x.hoist===hoist&&x.date&&x.date<day).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ const GREY='D9D9D9',RED='FF7C7C';
  const groups=INS_GROUPS.map(([label,ix])=>{const crane=D.specs[ix[0]].crane;
-  const rows=ix.map(si=>({si,x:read[crane+'|'+D.specs[si].hoist]})).filter(o=>o.x);
+  const rows=ix.map(si=>({si,x:read[crane+'|'+D.specs[si].hoist]}));
   Object.values(read).filter(x=>x.crane===crane&&!ix.some(si=>D.specs[si].hoist===x.hoist)).forEach(x=>rows.push({si:null,x}));
-  return{label,rows}}).filter(g=>g.rows.length);
+  return{label,crane,rows}});
  let r=5,sr=1;
- groups.forEach(({label,rows},g)=>{const bg=g%2?undefined:X_GREY,r0=r;
-  rows.forEach(({si,x},k)=>{const sp=si!=null?D.specs[si]:{std:+x.std,length:x.length},std=+x.std||sp.std,lim=limitFor(x.crane);
-   const cur=x.current!==''&&x.current!=null?+x.current:null,len=num(x.length)||sp.length;
-   if(k===0){sh.set(r,1,sr++,cs({bg}));sh.set(r,2,label,cs({b:1,bg}))}
+ groups.forEach(({label,crane,rows})=>{const r0=r,gbg=rows.every(o=>!o.x)?GREY:undefined;
+  rows.forEach(({si,x},k)=>{const sp=si!=null?D.specs[si]:{std:+x.std,length:x.length,hoist:x.hoist},lim=limitFor(crane);
+   const std=(x&&+x.std)||sp.std,cur=x&&x.current!==''&&x.current!=null?+x.current:null,len=(x&&num(x.length))||sp.length;
+   const red=cur?100-cur/std*100:null,over=red!=null&&red>=lim*100-1e-9;
+   const bg=!x?GREY:over?RED:undefined;
+   let remark=x?(x.remark||''):'';
+   if(!x){const p=lastBefore(crane,sp.hoist);remark=p?`Last inspection: ${fmt(p.date)}${p.current!==''&&p.current!=null?` (${(+p.current).toFixed(2)} mm)`:''}`:'No earlier inspection on record'}
+   else if(over)remark=('Reached discard limit – replace rope. '+remark).trim();
+   if(k===0){sh.set(r,1,sr++,cs({bg:gbg}));sh.set(r,2,label,cs({b:1,bg:gbg}))}
    sh.set(r,3,si!=null?INS_CAP[si]:x.hoist,cs({bg}));sh.set(r,4,std+' mm',cs({bg}));sh.set(r,5,len?len+' ft':'',cs({bg}));
    sh.set(r,6,si!=null&&INS_ACTUAL[si]!=null?INS_ACTUAL[si]:std,cs({b:1,c:'7E0F0F',bg}));
    sh.set(r,7,cur,cs({bg,nf:'0.00'}));
-   sh.set(r,8,{f:`IF(G${r}="","",100-(G${r}/${std}*100))`,v:cur?100-cur/std*100:''},cs({bg,nf:'0.00"%"'}));
+   sh.set(r,8,{f:`IF(G${r}="","",100-(G${r}/${std}*100))`,v:red!=null?red:''},cs({bg,nf:'0.00"%"'}));
    sh.set(r,9,{f:`${std}*${+(1-lim).toFixed(2)}`,v:+(std*(1-lim)).toFixed(4)},cs({bg,nf:'0.00'}));
-   sh.set(r,10,installedOn(x,day),cs({bg,sz:12}));
-   sh.set(r,11,x.remark||'',cs({bg,sz:12,h:'left',ind:1}));
+   sh.set(r,10,installedOn(x||{crane,hoist:sp.hoist},day),cs({bg,sz:12}));
+   sh.set(r,11,remark,cs({bg,sz:12,h:'left',ind:1}));
    sh.h(r,48);r++});
-  if(rows.length>1){sh.merge(r0,1,r-1,1,cs({bg}));sh.merge(r0,2,r-1,2,cs({b:1,bg}))}});
+  if(rows.length>1){sh.merge(r0,1,r-1,1,cs({bg:gbg}));sh.merge(r0,2,r-1,2,cs({b:1,bg:gbg}))}});
+ // key
+ const key=(t,bg)=>cs({sz:11,bg,h:'left',ind:1});
+ sh.set(r,1,'',key('',GREY));sh.set(r,2,'Not inspected on this date',key('',undefined));sh.merge(r,2,r,4,key(''));
+ sh.set(r,5,'',key('',RED));sh.set(r,6,'Reached discard limit',key(''));sh.merge(r,6,r,8,key(''));
+ sh.set(r,9,'Readings on this date: '+Object.keys(read).length,key(''));sh.merge(r,9,r,11,key(''));sh.h(r,22);r++;
  // signatures
  const sg=cs({b:1,sz:12,v:'top',bd});const t='\n\n\n\nName & Sign: ____________________';
  sh.set(r,1,'Shift Incharge Mechanical'+t,sg);sh.merge(r,1,r,4,sg);sh.set(r,5,'Mechanical Incharge'+t,sg);sh.merge(r,5,r,8,sg);sh.set(r,9,'Manager'+t,sg);sh.merge(r,9,r,11,sg);sh.h(r,90);
@@ -718,7 +758,7 @@ function xInspect(day){
  h2.set(1,1,'Sheikhoo Steel Meltshop – Wire Rope Inspection: all readings',{b:1,sz:16,v:'center'});h2.merge(1,1,1,11);h2.h(1,30);
  h2.set(2,1,'Newest first. Reduction and status use the same rules as the inspection report.',{i:1,sz:9});h2.merge(2,1,2,11);
  const th={b:1,sz:11,c:'FFFFFF',bg:X_INK,h:'center',v:'center',w:1,bd:'thin'};
- ['Date','Crane','Hoist','Std (mm)','Length (ft)','Current (mm)','Reduction','Limit','Status','Last installed','Remarks'].forEach((l,i)=>h2.set(4,i+1,l,th));h2.h(4,30);h2.freeze=4;
+ ['Date','Crane','Hoist','Std (mm)','Length (ft)','Current (mm)','Reduction','Limit','Status','Last installed','Remarks'].forEach((l,i)=>h2.set(4,i+1,l,th));h2.h(4,30);
  const all=[...S.inspect].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||CR.indexOf(a.crane)-CR.indexOf(b.crane));
  const td=(o={})=>({sz:10,bd:'thin',v:'center',h:'center',w:1,...o});let q=5;
  all.forEach((x,i)=>{const lim=limitFor(x.crane),std=+x.std,cur=+x.current,ok=std&&cur,red=ok?100-cur/std*100:'',bg=i%2?X_GREY:undefined;
@@ -732,21 +772,38 @@ function xInspect(day){
  return bk}
 // ask which day, then download the report of that day
 function pickInspectDate(){
- const ds=inspDates();if(!ds.length){toast('No inspection readings yet');return}
+ const ds=inspDates();
  const crOf=d=>{const c=[...new Set(S.inspect.filter(r=>r.date===d).map(r=>r.crane))];return c.sort((a,b)=>CR.indexOf(a)-CR.indexOf(b))};
  const bg=document.createElement('div');bg.className='sheet-bg';
  bg.innerHTML=`<div class="sheet"><h2>Wire rope inspection – which date?</h2>
- <div class="note" style="margin:0 0 10px">The Excel file will show only the cranes read on that date.</div>
- <div class="fld"><label>Date</label><input id="ip_d" type="date" value="${ds[0]}"></div>
+ <div class="note" style="margin:0 0 10px">All cranes 0 to 8 are listed. Cranes not read on that date are shaded grey with their last inspection date; ropes at the discard limit are shaded red.</div>
+ <div class="fld"><label>Date</label><input id="ip_d" type="date" value="${ds[0]||today()}"></div>
  <div class="calc" id="ip_info"></div>
  <div class="btns" style="margin-bottom:14px"><button class="btn" id="ip_c">Cancel</button><button class="btn p" id="ip_ok">⬇ Download</button></div>
- <div class="sec" style="margin-top:0">Dates with readings</div>
+ ${ds.length?'<div class="sec" style="margin-top:0">Dates with readings</div>':''}
  ${ds.slice(0,40).map(d=>{const c=crOf(d);return`<button class="li" data-d="${d}"><div class="m"><b>${fmt(d)}</b><small>${c.map(esc).join(', ')}</small></div><span class="arr">⬇</span></button>`}).join('')}</div>`;
  document.body.appendChild(bg);
- const info=()=>{const d=$('#ip_d').value,c=crOf(d);$('#ip_info').textContent=c.length?`${c.length} crane${c.length==1?'':'s'}: ${c.join(', ')}`:'No readings on this date'};info();
- const go1=d=>{if(!d||!crOf(d).length){toast('No readings on this date');return}bg.remove();xdl('inspect',d)};
+ const info=()=>{const d=$('#ip_d').value,c=crOf(d);$('#ip_info').textContent=c.length?`Read on this date: ${c.join(', ')}`:'No readings on this date – every crane will be shaded grey'};info();
+ const go1=d=>{if(!d){toast('Choose a date');return}bg.remove();
+  if(isPhone()){try{offerFile(`${XLS.inspect.file}_${d}.xlsx`,XLS.inspect.fn(d).build(),XMIME,'Wire rope inspection – '+fmt(d))}catch(e){toast('Could not make the file: '+e.message)}}
+  else xdl('inspect',d)};
  $('#ip_d').oninput=info;$('#ip_c').onclick=()=>bg.remove();$('#ip_ok').onclick=()=>go1($('#ip_d').value);
  bg.addEventListener('click',e=>{if(e.target===bg)bg.remove();const b=e.target.closest('[data-d]');if(b)go1(b.dataset.d)})}
+// phones: the file is made first, then the person taps a real Save link (or Share) – this works in every phone browser
+const isPhone=()=>(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches)&&innerWidth<900;
+function offerFile(name,bytes,type,title){
+ const blob=new Blob([bytes],{type}),u=URL.createObjectURL(blob);let file=null;
+ try{file=new File([blob],name,{type});if(!(navigator.canShare&&navigator.canShare({files:[file]})))file=null}catch(e){file=null}
+ const bg=document.createElement('div');bg.className='sheet-bg';
+ bg.innerHTML=`<div class="sheet"><h2>📄 File ready</h2><div class="calc" style="word-break:break-all">${esc(title||name)}<br><small>${esc(name)}</small></div>
+ <a class="btn p" style="display:flex;justify-content:center;text-decoration:none;margin:10px 0" href="${u}" download="${esc(name)}" id="of_dl">⬇ Save to phone</a>
+ ${file?'<button class="btn" style="width:100%;margin-bottom:10px" id="of_sh">📤 Share (WhatsApp, Drive, Email…)</button>':''}
+ <div class="btns"><button class="btn" id="of_c">Close</button></div></div>`;
+ document.body.appendChild(bg);
+ const close=()=>{bg.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+ $('#of_c').onclick=close;bg.addEventListener('click',e=>{if(e.target===bg)close()});
+ $('#of_dl').addEventListener('click',()=>{toast('Saving… check your Downloads');setTimeout(close,1500)});
+ if(file)$('#of_sh').onclick=()=>navigator.share({files:[file],title:name}).then(close).catch(()=>{})}
 
 // =====================================================================
 // 3. Wire rope change record
@@ -767,7 +824,7 @@ function xChange(){
  const cs=(o={})=>({n:TN,sz:12,bd,h:'center',v:'center',w:1,...o});
  [7.7,20,25.9,17.6,16.9,40].forEach((w,i)=>sh.w(i+1,w));
  sh.set(2,1,'Crane wire Rope Replacemt Record',{n:TN,b:1,sz:20,h:'center',v:'center',bd});sh.merge(2,1,2,6,{n:TN,b:1,sz:20,h:'center',v:'center',bd});sh.h(2,34);
- ['Sr No','Crane no','Hoist','Date of change','Length of wire','Remarks'].forEach((l,i)=>sh.set(4,i+1,l,cs({sz:14,b:1})));sh.h(4,26);sh.freeze=4;
+ ['Sr No','Crane no','Hoist','Date of change','Length of wire','Remarks'].forEach((l,i)=>sh.set(4,i+1,l,cs({sz:14,b:1})));sh.h(4,26);
  const byDate=(a,b)=>(a.date||'9999').localeCompare(b.date||'9999');
  let r=5,sr=1;
  const block=(cr,label,hoists,entries)=>{const r0=r;
@@ -797,7 +854,7 @@ function xMaint(){
  xTitle(sh,'MONTHLY MAINTENANCE RECORD',9);
  const rows=[...S.maint].sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(CR.indexOf(a.crane)<0?99:CR.indexOf(a.crane))-(CR.indexOf(b.crane)<0?99:CR.indexOf(b.crane)));
  sh.set(5,1,'Melt Shop · Mechanical Maintenance · all EOT cranes',{i:1,sz:9,c:X_INK});
- xBar(sh,6,9,'MAINTENANCE LOG');xHead(sh,7,['Sr No','Date','Crane','Type','Work Done','Parts / Material Used','Downtime (min)','Done By','Remarks']);sh.freeze=7;
+ xBar(sh,6,9,'MAINTENANCE LOG');xHead(sh,7,['Sr No','Date','Crane','Type','Work Done','Parts / Material Used','Downtime (min)','Done By','Remarks']);
  const n=Math.max(rows.length,10);let r=8;
  for(let i=0;i<n;i++,r++){const d=rows[i]||{};
   sh.set(r,1,i+1,xs.td(i));sh.set(r,2,xDate(d.date),xs.td(i,{nf:(d.date&&d.date.length===7?'mmm yyyy':DATE_NF),c:X_BLUE}));sh.set(r,3,d.crane??null,xs.td(i,{c:X_BLUE}));sh.set(r,4,d.type??null,xs.td(i,{c:X_BLUE}));
@@ -864,7 +921,7 @@ function xCoil(){
  const hd=cs({b:1,bg:X_GREY});
  sh.set(4,1,'Furnace no',hd);sh.merge(4,1,5,1,hd);sh.set(4,2,'Coil change date',hd);sh.merge(4,2,5,2,hd);
  [['Top',3],['Bottom',5],['Center',7]].forEach(([l,c])=>{sh.set(4,c,l,hd);sh.merge(4,c,4,c+1,hd);sh.set(5,c,'Jumper side (mm)',cs({b:1,sz:10,bg:X_GREY}));sh.set(5,c+1,'Taffle side (mm)',cs({b:1,sz:10,bg:X_GREY}))});
- sh.h(4,24);sh.h(5,30);sh.freeze=5;
+ sh.h(4,24);sh.h(5,30);
  const fo=f=>{const i=FN.indexOf(f);return i<0?99:i};
  const rows=[...S.coil].sort((a,b)=>fo(a.furnace)-fo(b.furnace)||(a.date||'').localeCompare(b.date||''));
  const v=x=>{const n=num(x);return typeof n==='number'?n:null};
@@ -884,7 +941,7 @@ function xShut(){
  xTitle(sh,'SHUT DOWN MAINTENANCE RECORD',7);
  const rows=[...S.shut].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
  sh.set(5,1,'Melt Shop · Mechanical Maintenance · shut down work',{i:1,sz:9,c:X_INK});
- xBar(sh,6,7,'SHUT DOWN LOG');xHead(sh,7,['Sr No','Date of Maintenance','Maintenance On','Location','Work Done (%)','Work Done By','Remarks']);sh.freeze=7;
+ xBar(sh,6,7,'SHUT DOWN LOG');xHead(sh,7,['Sr No','Date of Maintenance','Maintenance On','Location','Work Done (%)','Work Done By','Remarks']);
  const n=Math.max(rows.length,10);let r=8;
  for(let i=0;i<n;i++,r++){const d=rows[i]||{};
   sh.set(r,1,i+1,xs.td(i));sh.set(r,2,xDate(d.date),xs.td(i,{nf:DATE_NF,c:X_BLUE}));sh.set(r,3,d.equip??null,xs.td(i,{c:X_BLUE,h:'left'}));sh.set(r,4,d.loc??null,xs.td(i,{c:X_BLUE,h:'left'}));
@@ -922,6 +979,117 @@ function undoConsume(r){
  const st=u.stk&&S.ropeStock.find(x=>x.id===u.stk);if(st)st.qty=(+st.qty||0)+1;
  S.ropeUsed=S.ropeUsed.filter(x=>x!==u)}
 
+// ---------- Demands (Mechanical Melt Shop Demand List)
+// S.mdraft = demand being made (lines + date), S.mdem = generated demands
+const DEM_BY=['Ubaid UR Rehman','Hafiz Atiq'];
+const DEM_UNITS=['Nos','Pcs','Set','Pair','Kg','Meter','Ft','Ltr','Box','Roll','Pkt','Coil','Drum','Sheet'];
+const demQty=l=>[l.qty,l.unit].filter(x=>x!==''&&x!=null).join(' ');
+const demById=id=>S.mdem.find(d=>d.id===id);
+function demLines(lines,target){
+ if(!lines.length)return `<div class="empty"><b>📝</b>No materials yet.<br>Tap ＋ to add the first line.</div>`;
+ return lines.map((l,i)=>`<button class="li" onclick="demLine('${target}',${i})"><div class="m"><b>${i+1}. ${esc(l.name)}</b><small>Qty: ${esc(demQty(l)||'–')}${l.usage?' · Usage: '+esc(l.usage):''}</small>${l.remark?`<div class="n">${esc(l.remark)}</div>`:''}</div><span class="arr">✎</span></button>`).join('')}
+function demCard(d){
+ return `<div class="card dcard"><div class="dh"><div><b>Demand #${d.no}</b><small>${fmt(d.date)} · ${d.lines.length} item${d.lines.length==1?'':'s'} · ${esc(demBy(d))}</small></div></div>
+ <div class="n" style="margin:4px 0 10px">${esc(d.lines.slice(0,4).map(l=>l.name).join(', '))}${d.lines.length>4?' …':''}</div>
+ <div class="dbtns"><button class="btn" onclick="go('#/demands/${d.id}')">✎ Edit</button><button class="btn" onclick="demPreview('${d.id}')">👁 Preview</button><button class="btn" onclick="demPrint('${d.id}')">🖨 Print</button><button class="btn p" onclick="demExcel('${d.id}')">⬇ Excel</button></div></div>`}
+function demandsPage(id){
+ if(id){const d=demById(id);if(!d){go('#/demands');return}
+  shell('Edit demand #'+d.no,`<div class="fld"><label>Demand date</label><input type="date" value="${d.date}" onchange="demSetDate('${d.id}',this.value)"></div>
+  <div class="fld"><label>Prepared by</label><select onchange="demSetBy('${d.id}',this.value)">${DEM_BY.map(n=>`<option ${n===demBy(d)?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
+  <div class="sec">Materials</div>${demLines(d.lines,d.id)}
+  <div class="btns" style="margin-top:14px"><button class="btn d" onclick="demDelete('${d.id}')">Delete demand</button><button class="btn p" onclick="go('#/demands')">✓ Done</button></div>
+  <div class="dbtns" style="margin-top:10px"><button class="btn" onclick="demPreview('${d.id}')">👁 Preview</button><button class="btn" onclick="demPrint('${d.id}')">🖨 Print</button><button class="btn" onclick="demExcel('${d.id}')">⬇ Excel</button></div>`,{back:'#/demands'});
+  demFab(d.id);return}
+ const dr=S.mdraft;
+ shell('Demands',`<div class="card"><h3>📝 New demand</h3><div class="note" style="margin:0 0 10px">Tap ＋ to add each material and save it. Add as many lines as you need, then press Generate.</div>
+  <div class="fld"><label>Demand date</label><input type="date" value="${dr.date||today()}" onchange="S.mdraft.date=this.value;save()"></div></div>
+  ${demLines(dr.lines,'draft')}
+  <div class="btns" style="margin-top:12px">${dr.lines.length?`<button class="btn" onclick="demClear()">Clear</button>`:''}<button class="btn p" ${dr.lines.length?'':'disabled'} onclick="demGenerate()">✅ Generate demand${dr.lines.length?` (${dr.lines.length} item${dr.lines.length==1?'':'s'})`:''}</button></div>
+  <div class="sec">Generated demands</div>
+  ${S.mdem.length?[...S.mdem].sort((a,b)=>b.no-a.no).map(demCard).join(''):'<div class="empty"><b>📄</b>No demands generated yet.</div>'}`);
+ demFab('draft')}
+function demFab(target){if(!canEdit())return;const b=document.createElement('button');b.className='fab';b.setAttribute('aria-label','Add material');b.textContent='＋';b.onclick=()=>demLine(target,-1);$('#app').appendChild(b)}
+const demArr=target=>target==='draft'?S.mdraft.lines:(demById(target)||{lines:[]}).lines;
+function demLine(target,i){
+ if(viewOnly())return;const arr=demArr(target),isNew=i<0,l=isNew?{name:'',remark:'',qty:'',unit:'Nos',usage:''}:{...arr[i]};
+ const bg=document.createElement('div');bg.className='sheet-bg';
+ bg.innerHTML=`<div class="sheet"><h2>${isNew?'Add material – line '+(arr.length+1):'Edit line '+(i+1)}</h2>
+ <datalist id="dunits">${DEM_UNITS.map(u=>`<option value="${u}">`).join('')}</datalist>
+ <datalist id="dnames">${[...new Set([...S.mdem.flatMap(d=>d.lines),...S.mdraft.lines].map(x=>x.name).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+ <div class="fld"><label>Name *</label><input id="dl_name" list="dnames" value="${esc(l.name)}" placeholder="e.g. Bearing 22220"></div>
+ <div class="row2"><div class="fld"><label>Qty *</label><input id="dl_qty" inputmode="decimal" value="${esc(l.qty)}"></div><div class="fld"><label>Unit</label><input id="dl_unit" list="dunits" value="${esc(l.unit)}"></div></div>
+ <div class="fld"><label>Usage</label><input id="dl_usage" value="${esc(l.usage)}" placeholder="e.g. Crane 6 main hoist"></div>
+ <div class="fld"><label>Remarks</label><textarea id="dl_remark">${esc(l.remark)}</textarea></div>
+ <div class="btns">${isNew?'':'<button class="btn d" id="dl_del">Delete</button>'}<button class="btn" id="dl_c">Cancel</button>${isNew?'<button class="btn" id="dl_more">Save + next</button>':''}<button class="btn p" id="dl_ok">Save</button></div></div>`;
+ document.body.appendChild(bg);setTimeout(()=>{try{$('#dl_name').focus()}catch(e){}},50);
+ const read=()=>({name:$('#dl_name').value.trim(),qty:$('#dl_qty').value.trim(),unit:$('#dl_unit').value.trim(),usage:$('#dl_usage').value.trim(),remark:$('#dl_remark').value.trim()});
+ const put=()=>{const o=read();if(!o.name){toast('Please fill: Name');return false}if(!o.qty){toast('Please fill: Qty');return false}
+  if(isNew)arr.push(o);else arr[i]=o;if(target!=='draft')demById(target).edited=new Date().toISOString();save();return true};
+ bg.addEventListener('click',e=>{if(e.target===bg)bg.remove()});$('#dl_c').onclick=()=>bg.remove();
+ $('#dl_ok').onclick=()=>{if(put()){bg.remove();toast(isNew?'Line saved':'Updated');render()}};
+ if(isNew)$('#dl_more').onclick=()=>{if(put()){bg.remove();toast('Line '+arr.length+' saved');render();demLine(target,-1)}};
+ if(!isNew)$('#dl_del').onclick=()=>{if(confirm('Delete this line?')){arr.splice(i,1);save();bg.remove();toast('Deleted');render()}}}
+function demGenerate(){if(viewOnly())return;const dr=S.mdraft;if(!dr.lines.length){toast('Add at least one material');return}
+ const bg=document.createElement('div');bg.className='sheet-bg';
+ bg.innerHTML=`<div class="sheet"><h2>Generate demand</h2><div class="note" style="margin:0 0 12px">${dr.lines.length} item${dr.lines.length==1?'':'s'} · ${fmt(dr.date||today())}</div>
+ <div class="fld"><label>Prepared by *</label>${DEM_BY.map((n,i)=>`<label class="pick"><input type="radio" name="dby" value="${esc(n)}" ${n===(S.mdraft.by||'')?'checked':''}> ${esc(n)}</label>`).join('')}</div>
+ <div class="btns"><button class="btn" id="dg_c">Cancel</button><button class="btn p" id="dg_ok">✅ Generate</button></div></div>`;
+ document.body.appendChild(bg);bg.addEventListener('click',e=>{if(e.target===bg)bg.remove()});$('#dg_c').onclick=()=>bg.remove();
+ $('#dg_ok').onclick=()=>{const c=bg.querySelector('input[name=dby]:checked');if(!c){toast('Choose who prepared the demand');return}bg.remove();demMake(c.value)}}
+function demMake(by){const dr=S.mdraft;
+ const no=S.mdem.reduce((m,d)=>Math.max(m,d.no||0),0)+1;
+ S.mdem.push({id:uid(),no,date:dr.date||today(),by,lines:dr.lines.map(l=>({...l})),created:new Date().toISOString()});
+ S.mdraft={date:today(),lines:[],by};save();toast('Demand #'+no+' generated and saved');render();window.scrollTo(0,0)}
+function demClear(){if(viewOnly())return;if(confirm('Remove all lines of this new demand?')){S.mdraft={date:today(),lines:[]};save();render()}}
+const demBy=d=>d.by||DEM_BY[0];
+function demSetBy(id,v){if(viewOnly())return;const d=demById(id);if(d){d.by=v;save();toast('Updated')}}
+function demSetDate(id,v){if(viewOnly())return;const d=demById(id);if(d&&v){d.date=v;save();toast('Date updated')}}
+function demDelete(id){if(viewOnly())return;const d=demById(id);if(d&&confirm(`Delete demand #${d.no}? This cannot be undone.`)){S.mdem=S.mdem.filter(x=>x.id!==id);save();toast('Deleted');go('#/demands')}}
+const DEM_MIN_ROWS=14;
+// printable page in the same layout as the paper form
+function demHtml(d){const rows=[...d.lines];while(rows.length<DEM_MIN_ROWS)rows.push(null);
+ const dd=d.date?d.date.split('-').reverse().join('-'):'';
+ return `<div class="dpage"><table class="dt"><colgroup><col style="width:7%"><col style="width:21%"><col style="width:31%"><col style="width:12%"><col style="width:29%"></colgroup><tr><th colspan="5" class="t1">Sheikhoo Steel (Mechanical Furnace)</th></tr><tr><th colspan="5" class="t2">Mechanical Melt Shop Demand List</th></tr>
+ <tr class="hd"><th>SrNo</th><th>Name</th><th>Remarks</th><th>Qty / Unit</th><th>Usage</th></tr>
+ ${rows.map((l,i)=>`<tr><td>${l?i+1:''}</td><td>${l?esc(l.name):''}</td><td>${l?esc(l.remark):''}</td><td>${l?esc(demQty(l)):''}</td><td>${l?esc(l.usage):''}</td></tr>`).join('')}</table>
+ <div class="ddate">Date: ${dd||'dd-mm-yyyy'}</div>
+ <div class="dsig"><div><span class="ln"></span>Prepared by<br>${esc(demBy(d))}</div><div><span class="ln">_______________________</span>Manager</div><div><span class="ln">_______________________</span>Director Projects</div></div></div>`}
+function demPreview(id){const d=demById(id);if(!d)return;
+ const bg=document.createElement('div');bg.className='sheet-bg';
+ bg.innerHTML=`<div class="sheet dprev"><h2>Demand #${d.no} – print preview</h2><div class="dpaper"><div class="dscale">${demHtml(d)}</div></div>
+ <div class="btns"><button class="btn" id="dp_c">Close</button><button class="btn" id="dp_x">⬇ Excel</button><button class="btn p" id="dp_p">🖨 Print</button></div></div>`;
+ document.body.appendChild(bg);
+ const fit=()=>{const w=bg.querySelector('.dpaper').clientWidth,s=Math.min(1,w/1050);const sc=bg.querySelector('.dscale');sc.style.transform=`scale(${s})`;bg.querySelector('.dpaper').style.height=(sc.scrollHeight*s+4)+'px'};fit();
+ bg.addEventListener('click',e=>{if(e.target===bg)bg.remove()});$('#dp_c').onclick=()=>bg.remove();
+ $('#dp_p').onclick=()=>{bg.remove();demPrint(id)};$('#dp_x').onclick=()=>demExcel(id)}
+function demPrint(id){const d=demById(id);if(!d)return;
+ let pa=$('#printArea');if(!pa){pa=document.createElement('div');pa.id='printArea';document.body.appendChild(pa)}
+ pa.innerHTML=demHtml(d);document.title=`Demand_${d.no}_${d.date}`;
+ setTimeout(()=>{try{window.print()}catch(e){toast('Printing is not available here – use Excel')}document.title='Mechanical Maintenance Data'},150)}
+function xDemand(d){
+ const bk=XL.book(),sh=bk.sheet('Demand',{land:1});
+ const T='Times New Roman',bd={l:'thin',r:'thin',t:'thin',b:'thin'};
+ [8.9,42,62,33.7,58].forEach((w,i)=>sh.w(i+1,w));
+ const t1={n:T,sz:22,b:1,h:'center',v:'center',bd};
+ sh.set(1,1,'Sheikhoo Steel (Mechanical Furnace)',t1);sh.merge(1,1,1,5,t1);sh.h(1,27);
+ const t2={n:T,sz:22,h:'center',v:'center',bd};
+ sh.set(2,1,'Mechanical Melt Shop Demand List',t2);sh.merge(2,1,2,5,t2);sh.h(2,27.75);
+ ['SrNo','Name','Remarks','Qty / Unit','Usage'].forEach((l,i)=>sh.set(3,i+1,l,{n:T,sz:16,b:1,h:'center',v:'center',bd}));sh.h(3,20.25);
+ const cell={n:T,sz:14,h:'center',v:'center',w:1,bd};
+ const n=Math.max(DEM_MIN_ROWS,d.lines.length);let r=4;
+ for(let i=0;i<n;i++,r++){const l=d.lines[i];
+  sh.set(r,1,l?i+1:null,cell);sh.set(r,2,l?l.name:null,cell);sh.set(r,3,l?l.remark:null,cell);sh.set(r,4,l?demQty(l):null,cell);sh.set(r,5,l?l.usage:null,cell);
+  const lines=l?Math.max(1,...[[l.name,42],[l.remark,62],[demQty(l),33],[l.usage,58]].map(([s,w])=>Math.ceil(String(s||'').length*1.35/w))):1;
+  sh.h(r,Math.max(18.75,lines*18.75))}
+ r++;const tx={n:T,sz:14,h:'center'};
+ sh.set(r,2,'Date: '+(d.date?d.date.split('-').reverse().join('-'):'dd-mm-yyyy'),tx);r+=4;
+ sh.set(r,3,'_______________________',tx);sh.merge(r,3,r,4,tx);sh.set(r,5,'_______________________',tx);r++;
+ sh.set(r,2,'Prepared by ',tx);sh.set(r,3,'Manager',tx);sh.merge(r,3,r,4,tx);sh.set(r,5,'Director Projects',tx);r++;
+ sh.set(r,2,demBy(d),tx);
+ return bk}
+function demExcel(id){const d=demById(id);if(!d)return;const name=`Demand_${d.no}_${d.date||today()}.xlsx`;
+ try{const bytes=xDemand(d).build();if(isPhone())offerFile(name,bytes,XMIME,'Demand #'+d.no+' – '+fmt(d.date));else{dl(name,bytes,XMIME);toast('Excel file downloaded')}}catch(e){toast('Could not make the Excel file: '+e.message)}}
+
 // ---------- about this app
 function about(){shell('About this app',`<div class="hero" style="text-align:center"><img class="brand" src="icons/sheikhoo-steel-logo.jpg" alt="Sheikhoo Steel"><img src="icons/icon-192.png" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><b>Mechanical Maintenance Data</b><span>Induction furnaces · EOT cranes</span></div>
  <div class="card"><h3>About</h3><p style="margin:0 0 10px">This app is made for Induction furnace and EOT cranes working in Sheikhoo Sugar Mills (Steel Division) Meltshop only.</p>
@@ -937,6 +1105,7 @@ function render(){const p=(location.hash||'#/home').replace(/^#\//,'').split('/'
  if(a==='meas')return meas();
  if(a==='records'){if(!b)return records();if(b==='inspect')return p[2]?inspectCrane(p[2]):inspectIndex();if(b==='coil')return listPage('coil','#/records',precHtml());return listPage(b,'#/records')}
  if(a==='about')return about();
+ if(a==='demands')return demandsPage(b);
  if(a==='stocks'){if(!b)return stocks();if(b==='spares')return listPage('spares','#/stocks');if(b==='misc')return listPage('misc','#/stocks');if(b==='furnace')return listPage('fstock','#/stocks');return ropePage()}
  home()}
 window.addEventListener('hashchange',()=>{document.querySelectorAll('.sheet-bg').forEach(e=>e.remove());Q='';PRESET={};render();window.scrollTo(0,0)});
