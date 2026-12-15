@@ -982,7 +982,7 @@ function undoConsume(r){
 // ---------- Demands (Mechanical Melt Shop Demand List)
 // S.mdraft = demand being made (lines + date), S.mdem = generated demands
 const DEM_BY=['Ubaid UR Rehman','Hafiz Atiq'];
-const DEM_UNITS=['Nos','Pcs','Set','Pair','Kg','Meter','Ft','Ltr','Box','Roll','Pkt','Coil','Drum','Sheet'];
+const DEM_UNITS=['NOS','KGS','PAIR','BOXES','MTR','RFT','LTR','TONS'];
 const demQty=l=>[l.qty,l.unit].filter(x=>x!==''&&x!=null).join(' ');
 const demById=id=>S.mdem.find(d=>d.id===id);
 function demLines(lines,target){
@@ -1011,13 +1011,12 @@ function demandsPage(id){
 function demFab(target){if(!canEdit())return;const b=document.createElement('button');b.className='fab';b.setAttribute('aria-label','Add material');b.textContent='＋';b.onclick=()=>demLine(target,-1);$('#app').appendChild(b)}
 const demArr=target=>target==='draft'?S.mdraft.lines:(demById(target)||{lines:[]}).lines;
 function demLine(target,i){
- if(viewOnly())return;const arr=demArr(target),isNew=i<0,l=isNew?{name:'',remark:'',qty:'',unit:'Nos',usage:''}:{...arr[i]};
+ if(viewOnly())return;const arr=demArr(target),isNew=i<0,l=isNew?{name:'',remark:'',qty:'',unit:'NOS',usage:''}:{...arr[i]};
  const bg=document.createElement('div');bg.className='sheet-bg';
  bg.innerHTML=`<div class="sheet"><h2>${isNew?'Add material – line '+(arr.length+1):'Edit line '+(i+1)}</h2>
- <datalist id="dunits">${DEM_UNITS.map(u=>`<option value="${u}">`).join('')}</datalist>
  <datalist id="dnames">${[...new Set([...S.mdem.flatMap(d=>d.lines),...S.mdraft.lines].map(x=>x.name).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
  <div class="fld"><label>Name *</label><input id="dl_name" list="dnames" value="${esc(l.name)}" placeholder="e.g. Bearing 22220"></div>
- <div class="row2"><div class="fld"><label>Qty *</label><input id="dl_qty" inputmode="decimal" value="${esc(l.qty)}"></div><div class="fld"><label>Unit</label><input id="dl_unit" list="dunits" value="${esc(l.unit)}"></div></div>
+ <div class="row2"><div class="fld"><label>Qty *</label><input id="dl_qty" inputmode="decimal" value="${esc(l.qty)}"></div><div class="fld"><label>Unit</label><select id="dl_unit">${[...DEM_UNITS,...(l.unit&&!DEM_UNITS.includes(l.unit)?[l.unit]:[])].map(u=>`<option ${u===l.unit?'selected':''}>${esc(u)}</option>`).join('')}</select></div></div>
  <div class="fld"><label>Usage</label><input id="dl_usage" value="${esc(l.usage)}" placeholder="e.g. Crane 6 main hoist"></div>
  <div class="fld"><label>Remarks</label><textarea id="dl_remark">${esc(l.remark)}</textarea></div>
  <div class="btns">${isNew?'':'<button class="btn d" id="dl_del">Delete</button>'}<button class="btn" id="dl_c">Cancel</button>${isNew?'<button class="btn" id="dl_more">Save + next</button>':''}<button class="btn p" id="dl_ok">Save</button></div></div>`;
