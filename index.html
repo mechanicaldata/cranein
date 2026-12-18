@@ -113,6 +113,10 @@ body{background:var(--bg)}
 .tw{margin:0}table{font-size:14px}
 }
 
+.btab td{white-space:normal;vertical-align:middle;font-size:13px;padding:7px 4px}.btab td.c{text-align:center}.btab th{font-size:11px;padding:6px 4px;white-space:normal}
+.btab th{text-align:center}.btab th:nth-child(2){text-align:left}.btab td.bt{color:var(--mute);font-size:12px;min-width:90px}.btab .btot td{background:#f1eded;border-top:2px solid var(--ink)}
+.bq{width:58px;padding:7px 4px;text-align:center;font-size:15px;border:1.5px solid var(--red);border-radius:8px;background:#fff}
+.bbar{margin:0 0 10px}
 /* ---------- demands */
 .fld label.pick{display:flex;font-weight:normal;color:var(--ink);align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:16px;cursor:pointer}.fld .pick input{width:20px;height:20px;margin:0;accent-color:var(--red)}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .card h3{margin:0 0 6px;font-size:16px}
@@ -160,6 +164,7 @@ const SHUT_EQ=['Furnace','Crane','Tracks (crane, Vibro feeders and LTC)','Shed',
 const FCATS=["Rubber hose pipe","Nut bolts","Clamps","Asbestos strip","Mega sheet","Mica pipe","Cables","Ball valves","Tools"];
 const PRECAUTIONS=["Once the furnace is down and the lining life has been reached, allow it to cool. Break and remove the lining/bottom through the refractory team.","After removing the lining from the spout area, open and remove the main studs, blocks, and safety plate.","Detach all yokes and power-cable cooling pipes. Remove all mica sheets beneath the blocks.","The coil becomes free to lift for replacement or maintenance.","Remove old coil grout and damaged mica spacers. Take measurements from the inside of the coil turns at two areas: the connection side and the spout side, for further analysis and maintenance.","After inspection, place the coil on a coil drum to make its diameter correct or adjust it if needed.","Once the coil diameter is confirmed, begin maintenance/overhauling. Replace damaged fiber supports and change or weld SS studs if required.","Replace damaged insulation tape. Clean and buff all copper coil turns, then wrap new insulation tape and apply resin/paint.","After insulation and painting, pack the coil with G.I. sheets and wood for coil grouting. Dry the grout according to the respective drying cycle.","Replace damaged cooling pipes, water-cooled power cables, and shunt insulation pads if required. Carefully place and center the coil","After placing the coil, fix mica sheets between the blocks and the coil insulator.","After adding or adjusting mica sheets, tighten all block studs to 325 Nm using a torque wrench. Connect the coil’s water-cooled power cables, shunts, and cooling pipes."];
 let MIG_SAVE=false;
+const BEARING_SEED=[["Deep Groove Ball Bearing","6312","",""],["Deep Groove Ball Bearing","6209","",""],["Deep Groove Ball Bearing","62312","",""],["Deep Groove Ball Bearing","6220","",""],["Tapered Roller Bearing","HK 30318 J","",""],["Tapered Roller Bearing","32230","",""],["Tapered Roller Bearing","30318","",""],["Deep Groove Ball Bearing","6316","",""],["Deep Groove Ball Bearing","6408","",""],["Spherical Roller Bearing","22312 E","",""],["Deep Groove Ball Bearing","6309","",""],["Deep Groove Ball Bearing","6311","",""],["Deep Groove Ball Bearing","6413","",""],["Spherical Roller Bearing","23222","",""],["Tapered Roller Bearing","32224","",""],["Tapered Roller Bearing","32309","",""],["Tapered Roller Bearing","32311","",""],["Thrust Ball Bearing","51236","",""],["Tapered Roller Bearing","30305","",""],["Spherical Roller Bearing","21312","",""],["Tapered Roller Bearing","32236","",""],["Spherical Roller Bearing","22312","",""],["Spherical Roller Bearing","23216","",""],["Cylindrical Roller Bearing","NUP 217","",""],["Spherical Roller Bearing","22219","",""],["Tapered Roller Bearing","32024","",""],["Spherical Roller Bearing","22222 E","",""],["Tapered Roller Bearing","32226","",""],["Tapered Roller Bearing","32230","",""],["Tapered Roller Bearing","32218","",""],["Deep-groove ball bearing","62210","",""],["Tapered roller bearing / special designation","322T8","",""],["Adapter sleeve","H313","",""],["Adapter sleeve / bearing-related designation","2240T","",""],["spherical roller bearing","22315 E/C3","",""],["Spherical Roller Bearing","22218","",""],["Double Row Roller Bearing","22213 EC3","",""],["Tapered Roller Bearing","32017","",""],["Tapered Roller Bearing","HR 30307","",""],["Tapered Roller Bearing","30306","",""],["Spherical Plain Bearing","SBB-56","",""],["Bearing Bracket (Pillow Block)","UCP-212","",""],["Tapered Roller Bearing","30303 J2/Q","",""],["Bearing (Self-Aligning Ball)","2316","",""]];
 const KEY='eot_crane_app_v1';let mem=null;
 function seed(){const s=JSON.parse(JSON.stringify(D.seed));for(const k in s)s[k].forEach(r=>r.id=uid());s.dims=JSON.parse(JSON.stringify(D.dims));return migrate(s)}
 // older data files (before furnaces were added) get the furnace sections filled in
@@ -177,6 +182,7 @@ for(const n of ['Couplings','Brake Drums'])((o.dims&&o.dims[n])||[]).forEach(r=>
 (o.maint||[]).forEach(r=>{if(r.month!==undefined){if(!r.date)r.date=r.month;delete r.month}});
 // one time (Dec 2026): every stock quantity starts again from 0 – gear couplings & drums keep their numbers
 if(!o.stockZero){(o.ropeStock||[]).forEach(r=>{r.qty=0});(o.misc||[]).forEach(r=>{r.store=0;r.shop=0});(o.fstock||[]).forEach(r=>{r.store=0});o.stockZero=1;MIG_SAVE=true}
+if(!Array.isArray(o.bearing)){o.bearing=BEARING_SEED.map(([type,code,shop,store],i)=>({id:'brg'+(i+1),type,code,shop,store}));MIG_SAVE=true}
 if(!Array.isArray(o.mdem))o.mdem=[];if(!o.mdraft||!Array.isArray(o.mdraft.lines))o.mdraft={date:'',lines:[]};
 return o}
 let S=(()=>{try{const t=localStorage.getItem(KEY);if(t)return JSON.parse(t)}catch(e){}return seed()})();
@@ -407,7 +413,7 @@ function editDim(sec,idx){
 
 function menuPage(title,items,xl=[]){shell(title,items.map(i=>`<button class="li" onclick="go('#/${i[0]}')"><span class="big">${i[1]}</span><div class="m"><b>${i[2]}</b><small>${i[3]}</small></div><span class="arr">›</span></button>`).join('')+(xl.length?`<div class="sec">Download Excel (filled with your records)</div>${xl.map(xbtn).join('')}`:''))}
 const records=()=>menuPage('Records',[['records/coil','🧲','Furnace coil change record',`${S.coil.length} entries · furnaces 1A, 1B, 2A, 2B`],['records/fsvc','🔧','Furnace service record',`${S.fsvc.length} entries · view, add, edit`],['records/change','🔄','Crane rope change record',`${S.change.length} entries · view, add, edit`],['records/inspect','🔍','Crane rope inspection record',`${S.inspect.length} readings · view, add, edit`],['records/shut','⛔','Shut down record',`${S.shut.length} entries · equipment, location, % work done`],['records/maint','🛠️','Monthly maintenance record',`${S.maint.length} entries · each crane, by date`]],['coil','change','inspect','maint','shut']);
-const stocks=()=>menuPage('Stocks',[['stocks/furnace','🔥','Furnace stock',`${S.fstock.length} items · hoses, clamps, bolts, mica, valves`],['stocks/spares','⚙️','Gear couplings & drums',`${S.spares.length} lines · need vs stock`],['stocks/rope','🧵','Wire rope',`${S.ropeStock.reduce((a,r)=>a+(+r.qty||0),0)} pcs in stock · demand & consumed`],['stocks/misc','🧰','Gearboxes, shafts & brake leathers',`${S.misc.length} items`]],['gear','brake','rope']);
+const stocks=()=>menuPage('Stocks',[['stocks/furnace','🔥','Furnace stock',`${S.fstock.length} items · hoses, clamps, bolts, mica, valves`],['stocks/spares','⚙️','Gear couplings & drums',`${S.spares.length} lines · need vs stock`],['stocks/rope','🧵','Wire rope',`${S.ropeStock.reduce((a,r)=>a+(+r.qty||0),0)} pcs in stock · demand & consumed`],['stocks/misc','🧰','Gearboxes, shafts & brake leathers',`${S.misc.length} items`],['stocks/bearing','🔩','Bearings',`${S.bearing.length} codes · workshop & store stock`]],['gear','brake','rope','bearing']);
 
 function list(key,back,top=''){
  const c=C[key];let rows=[...S[key]];const f=FILT[key]||'all';
@@ -960,8 +966,9 @@ const XLS={
  maint:{name:'Maintenance record',file:'Maintenance_Record',fn:xMaint},
  rope:{name:'Wire rope stock record',file:'Wire_Rope_Stock_Record',fn:xRope},
  gear:{name:'Gear coupling and gearboxes stock record',file:'Gear_Coupling_and_Gearboxes_Stock_Record',fn:xGear},
- brake:{name:'Brake thruster and brake leather stock record',file:'Brake_Thruster_and_Brake_Leather_Stock_Record',fn:xBrake}};
-function xdl(k,arg){if(k==='inspect'&&arg===undefined)return pickInspectDate();try{const bytes=XLS[k].fn(arg).build();dl(`${XLS[k].file}_${k==='inspect'&&arg?arg:today()}.xlsx`,bytes,XMIME);toast('Excel file downloaded')}catch(e){console.error(e);toast('Could not create the Excel file')}}
+ brake:{name:'Brake thruster and brake leather stock record',file:'Brake_Thruster_and_Brake_Leather_Stock_Record',fn:xBrake},
+ bearing:{name:'Bearing list',file:'Bearing_List',fn:xBearing}};
+function xdl(k,arg){if(k==='inspect'&&arg===undefined)return pickInspectDate();try{const bytes=XLS[k].fn(arg).build(),name=`${XLS[k].file}_${k==='inspect'&&arg?arg:today()}.xlsx`;if(isPhone()){offerFile(name,bytes,XMIME,XLS[k].name);return}dl(name,bytes,XMIME);toast('Excel file downloaded')}catch(e){console.error(e);toast('Could not create the Excel file')}}
 const xbtn=k=>`<button class="btn p" style="width:100%;margin-bottom:8px" onclick="xdl('${k}')">⬇ Download Excel – ${XLS[k].name}</button>`;
 
 // ---------- rope change -> one rope moves from stock to Consumed (changes dated 06-Nov-2026 or later, not Crane 1)
@@ -978,6 +985,56 @@ function undoConsume(r){
  const u=r&&r.cons&&S.ropeUsed.find(x=>x.id===r.cons);if(!u)return;
  const st=u.stk&&S.ropeStock.find(x=>x.id===u.stk);if(st)st.qty=(+st.qty||0)+1;
  S.ropeUsed=S.ropeUsed.filter(x=>x!==u)}
+
+// ---------- Bearings stock (Bearing code · Stock in Workshop · Stock in Store)
+let BEDIT=false;
+const bNum=v=>v===''||v==null?'':(isNaN(+v)?v:+v);
+function bearingPage(){
+ const rows=S.bearing,tot=f=>rows.reduce((a,r)=>a+(+r[f]||0),0),ed=BEDIT&&canEdit();
+ const cell=(r,f)=>ed?`<input class="bq" inputmode="decimal" data-id="${r.id}" data-f="${f}" value="${esc(r[f]??'')}">`:esc(r[f]===''||r[f]==null?'–':r[f]);
+ const tr=(r,i)=>`<tr data-q="${esc((r.type+' '+r.code).toLowerCase())}" ${ed?'':`onclick="bearingForm('${r.id}')"`}><td class="c">${i+1}</td><td class="bt">${esc(r.type)}</td><td class="c"><b>${esc(r.code)}</b></td><td class="c">${cell(r,'shop')}</td><td class="c">${cell(r,'store')}</td></tr>`;
+ const bar=ed?`<div class="btns bbar"><button class="btn" onclick="bearingEdit(false)">Cancel</button><button class="btn p" onclick="bearingSave()">✓ Save stock</button></div>`
+  :`<div class="btns bbar"><button class="btn" onclick="bearingEdit(true)">✎ Edit stock</button><button class="btn p" onclick="xdl('bearing')">⬇ Download Excel</button></div>`;
+ shell('Bearings',`<input class="search" id="bsr" placeholder="🔍 Search bearing code or type" oninput="bearingFilter(this.value)">
+ ${ed?'<div class="note" style="margin:0 0 8px">Type the new stock in <b>Workshop</b> and <b>Store</b>, then press Save stock.</div>':''}${bar}
+ <div class="tw"><table class="btab ${ed?'':'tap'}"><tr><th>Sr</th><th>Bearing type</th><th>Bearing code</th><th>Stock in Workshop</th><th>Stock in Store</th></tr>
+ ${rows.map(tr).join('')}<tr class="btot"><td></td><td><b>TOTAL</b></td><td class="c">${rows.length} codes</td><td class="c"><b>${tot('shop')}</b></td><td class="c"><b>${tot('store')}</b></td></tr></table></div>
+ ${ed?bar:''}${ed?'':'<div class="note" style="margin-top:8px">Tap a bearing to change its type or code, or to delete it. Tap ＋ to add a new bearing.</div>'}`,{back:'#/stocks',fab:ed?null:'bearing'});
+ if(!ed&&canEdit()){const f=document.querySelector('.fab');if(f)f.onclick=()=>bearingForm(null)}}
+function bearingFilter(q){q=q.trim().toLowerCase();document.querySelectorAll('.btab tr[data-q]').forEach(t=>t.style.display=!q||t.dataset.q.includes(q)?'':'none')}
+function bearingEdit(on){if(on&&viewOnly())return;BEDIT=on;render()}
+function bearingSave(){if(viewOnly())return;let n=0;
+ document.querySelectorAll('.btab input.bq').forEach(i=>{const r=S.bearing.find(x=>x.id===i.dataset.id);if(!r)return;const v=bNum(i.value.trim());if(r[i.dataset.f]!==v){r[i.dataset.f]=v;n++}});
+ BEDIT=false;if(n)save();toast(n?`Stock saved (${n} change${n==1?'':'s'})`:'No changes');render()}
+function bearingForm(id){if(viewOnly())return;const r=id?S.bearing.find(x=>x.id===id):{type:'',code:'',shop:'',store:''};if(!r)return;
+ const types=[...new Set(S.bearing.map(x=>x.type).filter(Boolean))].sort();
+ const bg=document.createElement('div');bg.className='sheet-bg';
+ bg.innerHTML=`<div class="sheet"><h2>${id?'Edit bearing':'Add new bearing'}</h2><datalist id="btypes">${types.map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+ <div class="fld"><label>Bearing code *</label><input id="bf_code" value="${esc(r.code)}" placeholder="e.g. 22220 EK"></div>
+ <div class="fld"><label>Bearing type</label><input id="bf_type" list="btypes" value="${esc(r.type)}" placeholder="e.g. Spherical Roller Bearing"></div>
+ <div class="row2"><div class="fld"><label>Stock in Workshop</label><input id="bf_shop" inputmode="decimal" value="${esc(r.shop??'')}"></div><div class="fld"><label>Stock in Store</label><input id="bf_store" inputmode="decimal" value="${esc(r.store??'')}"></div></div>
+ <div class="btns">${id?'<button class="btn d" id="bf_del">Delete</button>':''}<button class="btn" id="bf_c">Cancel</button><button class="btn p" id="bf_ok">Save</button></div></div>`;
+ document.body.appendChild(bg);bg.addEventListener('click',e=>{if(e.target===bg)bg.remove()});$('#bf_c').onclick=()=>bg.remove();
+ $('#bf_ok').onclick=()=>{const code=$('#bf_code').value.trim();if(!code){toast('Please fill: Bearing code');return}
+  const dup=S.bearing.find(x=>x.id!==id&&x.code.replace(/\s+/g,'').toLowerCase()===code.replace(/\s+/g,'').toLowerCase());
+  if(dup&&!confirm(`Bearing ${dup.code} is already in the list. Add it again anyway?`))return;
+  const o={type:$('#bf_type').value.trim(),code,shop:bNum($('#bf_shop').value.trim()),store:bNum($('#bf_store').value.trim())};
+  if(id)Object.assign(r,o);else S.bearing.push({id:uid(),...o});save();bg.remove();toast(id?'Updated':'Bearing added');render()};
+ if(id)$('#bf_del').onclick=()=>{if(confirm(`Delete bearing ${r.code}?`)){S.bearing=S.bearing.filter(x=>x.id!==id);save();bg.remove();toast('Deleted');render()}}}
+function xBearing(){
+ const bk=XL.book(),sh=bk.sheet('Bearing List',{titles:'$2:$2',footer:'Sheikhoo Steel  •  Bearings Record Mechanical'});
+ const A='Arial',bd={l:'thin',r:'thin',t:'thin',b:'thin'};
+ [8,42,18,18,16].forEach((w,i)=>sh.w(i+1,w));
+ const t={n:A,sz:14,b:1,h:'center',v:'center'};sh.set(1,1,'BEARINGS RECORD MECHANICAL',t);sh.merge(1,1,1,5,t);sh.h(1,24);
+ ['Sr. No.','Bearing Type','Bearing Number','Stock in Workshop','Stock in Store'].forEach((l,i)=>sh.set(2,i+1,l,{n:A,b:1,bg:'D9E1F2',h:'center',v:'center',w:1,bd}));
+ const c={n:A,h:'center',v:'center',bd},lf={...c,h:'left'};let r=3;
+ S.bearing.forEach((x,i)=>{sh.set(r,1,i+1,c);sh.set(r,2,x.type||'',lf);sh.set(r,3,/^\d+$/.test(x.code)?+x.code:x.code,c);
+  sh.set(r,4,x.shop===''||x.shop==null?null:bNum(x.shop),c);sh.set(r,5,x.store===''||x.store==null?null:bNum(x.store),c);r++});
+ const tb={n:A,b:1,h:'center',v:'center',bd};
+ sh.set(r,1,null,tb);sh.set(r,2,'TOTAL',tb);sh.set(r,3,null,tb);
+ const sum=f=>S.bearing.reduce((a,x)=>a+(+x[f]||0),0);
+ sh.set(r,4,{f:`SUM(D3:D${r-1})`,v:sum('shop')},tb);sh.set(r,5,{f:`SUM(E3:E${r-1})`,v:sum('store')},tb);
+ return bk}
 
 // ---------- Demands (Mechanical Melt Shop Demand List)
 // S.mdraft = demand being made (lines + date), S.mdem = generated demands
@@ -1105,9 +1162,9 @@ function render(){const p=(location.hash||'#/home').replace(/^#\//,'').split('/'
  if(a==='records'){if(!b)return records();if(b==='inspect')return p[2]?inspectCrane(p[2]):inspectIndex();if(b==='coil')return listPage('coil','#/records',precHtml());return listPage(b,'#/records')}
  if(a==='about')return about();
  if(a==='demands')return demandsPage(b);
- if(a==='stocks'){if(!b)return stocks();if(b==='spares')return listPage('spares','#/stocks');if(b==='misc')return listPage('misc','#/stocks');if(b==='furnace')return listPage('fstock','#/stocks');return ropePage()}
+ if(a==='stocks'){if(!b)return stocks();if(b==='spares')return listPage('spares','#/stocks');if(b==='misc')return listPage('misc','#/stocks');if(b==='furnace')return listPage('fstock','#/stocks');if(b==='bearing')return bearingPage();return ropePage()}
  home()}
-window.addEventListener('hashchange',()=>{document.querySelectorAll('.sheet-bg').forEach(e=>e.remove());Q='';PRESET={};render();window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{document.querySelectorAll('.sheet-bg').forEach(e=>e.remove());BEDIT=false;Q='';PRESET={};render();window.scrollTo(0,0)});
 render();
 pull();setInterval(()=>{if(!GH.token)pull()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
 </script>
